@@ -164,13 +164,89 @@
   .foot-in{padding:24px 0 34px;font-size:.95rem;color:var(--muted)}
   .foot-in a{font-weight:700}
   .src-box{background:#eef2ff;border-radius:12px;padding:14px 18px;margin-top:12px;color:#1e3a8a;word-break:break-all}
+  /* ===== Оформление «Физика-Квест» (оригинал: shared/styles.css): светлый sci-fi неон ===== */
+  :root{
+    --ink:#1a2942; --muted:#5a6b85; --line:rgba(0,184,212,.35);
+    --bg:#f0f4fa; --card:#ffffff;
+    --blue:#00a2bd; --blue-dark:#0a7d99; --primary:#00b8d4; --pink:#d81b60; --accent:#ff8a00;
+    --ok:#00a152; --ok-bg:#e6f7ee; --bad:#c62828; --bad-bg:#fdecec;
+    --shadow:0 4px 20px rgba(15,35,70,.12); --glow:0 0 16px rgba(0,184,212,.4); --glow-strong:0 0 28px rgba(0,184,212,.7);
+  }
+  body{
+    background:
+      radial-gradient(circle, rgba(0,150,190,.20) 1.2px, transparent 1.6px),
+      radial-gradient(circle, rgba(216,27,96,.14) 1px, transparent 1.5px),
+      linear-gradient(135deg,#e3f2fd 0%,#ffffff 50%,#fce4ec 100%);
+    background-size:120px 120px,180px 180px,100% 100%;
+    background-position:0 0,60px 90px,0 0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,system-ui,sans-serif;
+  }
+  ::selection{background:#b2ebf2}
+  a{color:var(--blue-dark)}
+  header.top{background:rgba(255,255,255,.88);border-bottom:2px solid var(--border,rgba(0,184,212,.45));box-shadow:0 4px 18px rgba(15,35,70,.10)}
+  .brand{letter-spacing:.04em;text-transform:uppercase}
+  .brand span{color:var(--pink)}
+  nav.quick a:hover{background:#e3f2fd;color:var(--blue-dark)}
+  .btn{text-transform:uppercase;letter-spacing:.06em;font-weight:700;border-radius:12px;transition:all .22s ease}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(135deg,#00a2bd 0%,#1565c0 100%);color:#fff;border:2px solid #0a86b8;box-shadow:var(--shadow);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .btn-primary:hover{background:linear-gradient(135deg,#00b8d4 0%,#1976d2 100%);box-shadow:var(--glow-strong),var(--shadow)}
+  .btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--border,rgba(0,184,212,.45));box-shadow:var(--shadow)}
+  .btn-ghost:hover{border-color:var(--primary);box-shadow:var(--glow),var(--shadow);color:#0a1530}
+  .btn-original{background:linear-gradient(135deg,#d81b60 0%,#ff4081 100%);color:#fff;border:2px solid #c2185b}
+  .btn-original:hover{background:linear-gradient(135deg,#e91e63 0%,#ff5c8a 100%);box-shadow:0 0 22px rgba(216,27,96,.45),var(--shadow)}
+  .btn:disabled{opacity:.55;transform:none;cursor:not-allowed}
+  /* hero: игровой заголовок + корабль */
+  .hero-grid{display:flex;gap:26px;align-items:center}
+  .hero-main{flex:1;min-width:0}
+  .badge{background:linear-gradient(135deg,#ffe0b2,#fff3e0);color:#b26a00;border:1.5px solid rgba(255,138,0,.5);letter-spacing:.05em;text-transform:uppercase}
+  .game-title{margin:4px 0 10px}
+  .gt1{font-size:2.5rem;font-weight:900;letter-spacing:.06em;line-height:1.05;
+    background:linear-gradient(90deg,#008ba3 0%,#1565c0 45%,#d81b60 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 1px rgba(0,150,180,.0)}
+  .gt2{font-size:.92rem;font-weight:800;letter-spacing:.34em;color:var(--pink);text-transform:uppercase;margin-top:2px}
+  h1{font-size:2rem}
+  h1 .s{color:#e65100;text-shadow:0 0 14px rgba(255,138,0,.35)}
+  h1 .p{color:#00897b;text-shadow:0 0 14px rgba(0,184,150,.35)}
+  .ship-wrap{flex:0 0 210px;text-align:center;position:relative}
+  .ship-svg{width:200px;max-width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(21,101,192,.35));animation:shipFloat 3.6s ease-in-out infinite}
+  @keyframes shipFloat{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-14px) rotate(9deg)}}
+  .ship-svg .flame{animation:flameFlicker .5s ease-in-out infinite alternate;transform-origin:50% 68%}
+  @keyframes flameFlicker{from{transform:scaleY(.92)}to{transform:scaleY(1.12)}}
+  .ship-cap{font-size:.85rem;font-weight:700;color:var(--blue-dark);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+  @media (max-width:860px){.hero-grid{flex-direction:column}.ship-wrap{flex:none;order:-1}.ship-svg{width:130px}.gt1{font-size:1.9rem}}
+  @media (prefers-reduced-motion:reduce){.ship-svg,.ship-svg .flame{animation:none}}
+  .chip{background:linear-gradient(135deg,#ffffff,#f5fbff);border:1.5px solid var(--line);box-shadow:var(--shadow);color:#23344f}
+  .chip b{color:var(--blue-dark)}
+  .ohm{border:2px dashed rgba(0,184,212,.6);background:linear-gradient(135deg,#ffffff,#eef9fd);box-shadow:var(--glow)}
+  .card{border:2px solid rgba(0,184,212,.32);border-radius:18px;box-shadow:var(--shadow);background:linear-gradient(135deg,#ffffff 0%,#f5fbff 100%)}
+  .card:hover{box-shadow:var(--glow),var(--shadow)}
+  h2 .num{background:linear-gradient(135deg,#00a2bd,#1565c0);box-shadow:var(--glow)}
+  .conn.series{border-color:rgba(230,81,0,.55)} .conn.parallel{border-color:rgba(0,137,123,.55)}
+  .formula{background:linear-gradient(135deg,#0a1530,#10233f);border:1.5px solid rgba(0,184,212,.65);box-shadow:var(--glow)}
+  .formula .lab{color:#4dd0e1}
+  thead th{background:linear-gradient(135deg,#e3f2fd,#ffffff);color:#0a7d99}
+  input[type="range"]{accent-color:var(--primary)}
+  .mode-btn{text-transform:uppercase;letter-spacing:.04em}
+  .q-progress>div{background:linear-gradient(90deg,#00b8d4,#1565c0,#d81b60)}
+  .opt{border-width:2px;transition:all .18s ease}
+  .opt:hover{border-color:var(--primary);box-shadow:var(--glow)}
+  .opt input{accent-color:var(--primary)}
+  .txt-in:focus{outline:none;border-color:var(--primary);box-shadow:var(--glow)}
+  .quiz-card{border-top:6px solid var(--primary)}
+  .final-score{background:linear-gradient(90deg,#008ba3,#1565c0,#d81b60);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hint-box{background:#fff8e1;border:1.5px solid #ffb300}
+  footer{background:linear-gradient(135deg,#ffffff,#f5fbff);border-top:2px solid rgba(0,184,212,.35)}
+  .src-box{background:#e3f2fd;border:1.5px solid rgba(0,184,212,.4);color:#0b4f66}
+  .review-item{border-width:1.5px}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top">⚡ Физика · <span>8 класс</span></a>
+    <a class="brand" href="#top">🚀 Физика-Квест · <span>8 класс</span></a>
     <nav class="quick" aria-label="Разделы урока">
       <a href="#theory">Теория</a>
       <a href="#compare">Сравнение</a>
@@ -188,9 +264,12 @@
 
   <!-- ================= HERO ================= -->
   <div class="hero">
-    <span class="badge">8 класс · §26 · Электрический ток</span>
+   <div class="hero-grid">
+    <div class="hero-main">
+    <span class="badge">🚀 8 класс · §26 · Электрический щит</span>
+    <div class="game-title"><div class="gt1">ФИЗИКА-КВЕСТ</div><div class="gt2">Тепловой и электрический щит</div></div>
     <h1><span class="s">Последовательное</span> и <span class="p">параллельное</span> соединение проводников</h1>
-    <p class="lead">Один чистый урок по одной теме: две схемы, все формулы для тока, напряжения и сопротивления,
+    <p class="lead">Урок по одной теме — в фирменном «корабельном» оформлении «Физика-Квеста»: две схемы, все формулы для тока, напряжения и сопротивления,
       сравнение в таблице, разобранные примеры, мини-лаборатория и проверка — <b>10 вопросов для формативного оценивания</b>.
       Вопросы случайно выбираются из всей базы заданий темы (26 заданий) на оригинальном сайте «Физика-Квест».</p>
     <div class="hero-actions">
@@ -206,6 +285,38 @@
     </div>
     <div class="ohm">🧭 <b>Сначала вспомним закон Ома для участка цепи:</b> &nbsp;<b>I = U / R</b>, &nbsp;U = I·R, &nbsp;R = U / I.
       Всё остальное в этом уроке — только способы сложить токи, напряжения и сопротивления.</div>
+    </div>
+    <div class="ship-wrap" aria-hidden="true"><svg class="ship-svg" viewBox="0 0 220 250" role="img" aria-label="Космический корабль Физика-Квеста">
+        <defs>
+          <linearGradient id="rqBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3f2fd"/><stop offset="1" stop-color="#90caf9"/>
+          </linearGradient>
+          <linearGradient id="rqNose" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#1565c0"/>
+          </linearGradient>
+          <linearGradient id="rqFlame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd54f"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff4081"/>
+          </linearGradient>
+          <radialGradient id="rqWin" cx=".35" cy=".3" r=".9">
+            <stop offset="0" stop-color="#b3e5fc"/><stop offset=".6" stop-color="#29b6f6"/><stop offset="1" stop-color="#0277bd"/>
+          </radialGradient>
+        </defs>
+        <circle cx="28" cy="42" r="4" fill="#00b8d4"/><circle cx="192" cy="30" r="3" fill="#ff8a00"/>
+        <circle cx="204" cy="96" r="4.5" fill="#d81b60"/><circle cx="16" cy="120" r="3" fill="#1565c0"/>
+        <circle cx="184" cy="170" r="3" fill="#00b8d4"/><circle cx="34" cy="196" r="4" fill="#ff8a00"/>
+        <g class="flame"><path d="M95 178 Q110 232 125 178 Q110 196 95 178Z" fill="url(#rqFlame)"/></g>
+        <path d="M72 150 Q44 176 46 196 L78 184 Q74 166 72 150Z" fill="#d81b60"/>
+        <path d="M148 150 Q176 176 174 196 L142 184 Q146 166 148 150Z" fill="#d81b60"/>
+        <path d="M110 14 Q146 62 148 128 Q149 162 138 184 L82 184 Q71 162 72 128 Q74 62 110 14Z" fill="url(#rqBody)" stroke="#008ba3" stroke-width="3"/>
+        <path d="M110 14 Q132 44 140 78 L80 78 Q88 44 110 14Z" fill="url(#rqNose)"/>
+        <circle cx="110" cy="108" r="19" fill="url(#rqWin)" stroke="#008ba3" stroke-width="3"/>
+        <circle cx="103" cy="100" r="6" fill="#ffffff" opacity=".85"/>
+        <rect x="88" y="150" width="44" height="9" rx="4" fill="#ff8a00"/>
+        <circle cx="96" cy="140" r="4" fill="#00c853"/><circle cx="110" cy="140" r="4" fill="#ffb300"/><circle cx="124" cy="140" r="4" fill="#d81b60"/>
+      </svg>
+      <div class="ship-cap">⚡ Щит на месте — вперёд, к соединениям!</div>
+    </div>
+   </div>
   </div>
 
   <!-- ================= QR-КОД ================= -->
@@ -495,7 +606,7 @@
           <span class="chip">🗄 База темы: <b><span class="poolCountInline">26</span> заданий</b></span>
           <span class="chip">🎲 Выборка случайная, без повторов внутри варианта</span>
         </div>
-        <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказка балл не снижает,
+        <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказок — не более <b>3 на весь вариант</b> (балл не снижают, но расходуются),
           после ответа сразу показывается объяснение. В конце — разбор всех ошибок и ссылка на оригинальный сайт для тренировки.</p>
         <label class="field-label" for="studentName" style="margin-top:18px">Фамилия и имя ученика <span class="req">*</span></label>
         <input type="text" id="studentName" class="txt-in" placeholder="Например: Иванов Иван" autocomplete="name" maxlength="80">
@@ -780,7 +891,8 @@
   }
 
   /* ================= СОСТОЯНИЕ ТЕСТА ================= */
-  var quiz = { items: [], idx: 0, score: 0, records: [], current: null, answered: false, hintUsed: false,
+  var HINT_LIMIT = 3; /* подсказок — не более стольких на весь вариант (решение учителя) */
+  var quiz = { items: [], idx: 0, score: 0, records: [], current: null, answered: false, hintUsed: false, hintsTotal: 0,
                student: { name: "", klass: "" }, attemptId: 0, submittedFor: 0 };
 
   function showView(which){
@@ -794,7 +906,7 @@
       return;
     }
     quiz.items = rawItems.map(prepare);
-    quiz.idx = 0; quiz.score = 0; quiz.records = [];
+    quiz.idx = 0; quiz.score = 0; quiz.records = []; quiz.hintsTotal = 0;
     quiz.attemptId += 1; quiz.submittedFor = 0;
     showView("run");
     renderQuestion();
@@ -820,6 +932,7 @@
     var fb = el("qFeedback"); fb.className = "feedback"; fb.innerHTML = "";
     el("qCheckBtn").classList.remove("hidden");
     el("qHintBtn").classList.remove("hidden");
+    updateHintBtn();
     el("qNextBtn").classList.add("hidden");
 
     if(item.type === "multiple-choice" || item.type === "true-false"){
@@ -1443,8 +1556,25 @@
   });
   el("qCheckBtn").addEventListener("click", checkAnswer);
   el("qNextBtn").addEventListener("click", nextQuestion);
+  function updateHintBtn(){
+    var b = el("qHintBtn"); if(!b) return;
+    var left = HINT_LIMIT - (quiz.hintsTotal || 0);
+    b.textContent = left > 0
+      ? "💡 Подсказка (осталось: " + left + " из " + HINT_LIMIT + ")"
+      : "💡 Подсказки закончились (0 из " + HINT_LIMIT + ")";
+  }
   el("qHintBtn").addEventListener("click", function(){
-    quiz.hintUsed = true;
+    if(quiz.answered) return;
+    if(!quiz.hintUsed){
+      if((quiz.hintsTotal || 0) >= HINT_LIMIT){
+        el("qHint").textContent = "Подсказки закончились: на весь вариант доступно всего " + HINT_LIMIT + " подсказки. Дальше — сами! 💪";
+        el("qHintBox").classList.remove("hidden");
+        var card = el("quizRun"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+        return;
+      }
+      quiz.hintUsed = true; quiz.hintsTotal = (quiz.hintsTotal || 0) + 1;
+      updateHintBtn();
+    }
     el("qHintBox").classList.remove("hidden");
   });
   document.addEventListener("keydown", function(e){
