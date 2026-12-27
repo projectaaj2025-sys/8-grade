@@ -558,6 +558,29 @@
       Если подключена Google-таблица (см. инструкцию ниже), нажмите «Обновить из Google-таблицы» —
       будут показаны результаты всех учеников. Без подключения видны только результаты,
       пройденные на этом устройстве.</p>
+
+    <div class="card" style="margin-bottom:20px;border-top:6px solid var(--parallel)">
+      <h3 style="margin-top:0">🔧 Подключение вашей таблицы — по шагам, без тупиковых ссылок</h3>
+      <ol style="margin:8px 0;padding-left:22px">
+        <li style="margin:10px 0"><b>Откройте свою таблицу</b> в браузере с тем же Google-аккаунтом, где подключён ваш Диск:<br>
+          <a class="btn btn-primary btn-small" style="margin-top:8px" href="https://docs.google.com/spreadsheets/d/1UU2dm6__0Zf8XcuaUo2QXOnXKz5nEFRNp23Kd8kaq00/edit?usp=drivesdk" target="_blank" rel="noopener">📊 Открыть таблицу «Результаты ФО — 8 класс §26» ↗</a></li>
+        <li style="margin:10px 0">В открытой таблице нажмите <b>Расширения → Apps Script</b>. Откроется редактор скрипта этой таблицы.</li>
+        <li style="margin:10px 0"><b>Скопируйте код:</b><br>
+          <button type="button" class="btn btn-primary btn-small" id="copyCodeBtn" style="margin-top:8px">📋 Копировать Code.gs</button>
+          <a class="btn btn-ghost btn-small" style="margin-top:8px" href="google-apps-script/Code.gs" target="_blank" rel="noopener">Открыть код ↗</a><br>
+          <span class="note">В редакторе удалите пример кода, вставьте скопированное (Ctrl+V) и сохраните (💾).</span></li>
+        <li style="margin:10px 0"><b>Разверните:</b> «Развернуть» → «Новое развертывание» → шестерёнка → «Веб-приложение»: выполнить как «Я», доступ «Все» → «Развернуть» → разрешить доступ. Если пункта «Расширения» нет — можно открыть <a href="https://script.google.com/home" target="_blank" rel="noopener">script.google.com/home</a> → «Новый проект» → вставить тот же код: он сам найдёт вашу таблицу по встроенному ID.</li>
+        <li style="margin:10px 0"><b>Вставьте полученный адрес `/exec` сюда:</b><br>
+          <input type="text" id="endpointInput" class="txt-in" style="margin-top:8px" placeholder="https://script.google.com/macros/s/XXXX/exec" autocomplete="off" spellcheck="false">
+          <div class="quiz-actions" style="margin-top:10px">
+            <button type="button" class="btn btn-primary btn-small" id="saveEndpointBtn">💾 Сохранить адрес на этом устройстве</button>
+          </div>
+          <p class="field-hint">С этого момента сайт на этом устройстве сразу начнёт писать результаты в вашу таблицу — можно проверить тестовым прохождением. Чтобы адрес получили телефоны учеников, пришлите этот `/exec`-адрес мне в чат: впишу его в опубликованный сайт, или вставьте сами в `results-config.js`.</p>
+          <p class="note" id="wizardStatus" style="font-weight:700" aria-live="polite"></p></li>
+      </ol>
+      <p class="delivery warn show" style="margin:4px 0 0">⚠ Если видите «Страница не найдена / Не удалось открыть файл» на script.google.com — вы зашли не в тот Google-аккаунт или по чужой ссылке на файл. Закройте вкладку, откройте таблицу кнопкой выше (тот же аккаунт, что и Диск) и идите через меню «Расширения» внутри таблицы.</p>
+    </div>
+
     <div class="card">
       <div class="quiz-actions" style="margin-top:0">
         <button type="button" class="btn btn-primary btn-small" id="teacherRefreshBtn">↻ Обновить из Google-таблицы</button>
@@ -960,6 +983,12 @@
 
   /* ================= QR-КОД, ИМЯ УЧЕНИКА, ОТПРАВКА УЧИТЕЛЮ, ТАБЛИЦА ================= */
   var RESULTS_CFG = window.RESULTS_CONFIG || {};
+  var LS_ENDPOINT_KEY = "p26_endpoint_override";
+  function getEndpoint(){
+    var ov = "";
+    try { ov = cleanSpaces(localStorage.getItem(LS_ENDPOINT_KEY) || ""); } catch(e){}
+    return ov || cleanSpaces(RESULTS_CFG.endpointUrl || "");
+  }
   var CANONICAL_URL = "https://projectaaj2025-sys.github.io/8-grade/";
   var LS_NAME_KEY = "p26_student_name", LS_CLASS_KEY = "p26_student_class", LS_RESULTS_KEY = "p26_results_local_v1";
 
@@ -1127,10 +1156,10 @@
     if(scrollIt && sec && sec.scrollIntoView) sec.scrollIntoView({behavior:"smooth", block:"start"});
   }
   function refreshTeacherFromSheet(){
-    var endpoint = cleanSpaces(RESULTS_CFG.endpointUrl || "");
-    if(!endpoint || typeof fetch === "undefined" && !window.document){
+    var endpoint = getEndpoint();
+    if(!endpoint){
       renderLocalTeacher();
-      el("teacherStatus").textContent = "⚠ Google-таблица ещё не подключена: в results-config.js пустой endpointUrl. Выполните шаги в SETUP_GOOGLE_SHEETS.md — ниже показаны только результаты этого устройства.";
+      el("teacherStatus").textContent = "⚠ Google-таблица ещё не подключена: адрес /exec не указан. Выполните шаги мастера подключения выше — ниже показаны только результаты этого устройства.";
       return;
     }
     el("teacherStatus").textContent = "⏳ Загружаю таблицу из Google…";
@@ -1217,10 +1246,10 @@
     saveLocalResult(row);
     renderLocalTeacher();
 
-    var endpoint = cleanSpaces(RESULTS_CFG.endpointUrl || "");
+    var endpoint = getEndpoint();
     if(!endpoint){
       setDelivery("warn", "⚠ Результат <b>" + escapeHtml(row.name) + " — " + row.score + " из " + n + "</b> сохранён на этом устройстве. " +
-        "Google-таблица учителя ещё не подключена (пустой endpointUrl в results-config.js) — покажите этот экран учителю или подключите таблицу по инструкции SETUP_GOOGLE_SHEETS.md.");
+        "Google-таблица учителя ещё не подключена — покажите этот экран учителю или подключите таблицу мастером в разделе «Учителю» на этой странице.");
       return;
     }
     if(typeof fetch !== "function"){
@@ -1269,6 +1298,37 @@
   ["teacherNavLink","teacherHeroLink"].forEach(function(id){
     var link = el(id);
     if(link) link.addEventListener("click", function(e){ e.preventDefault(); showTeacherSection(true); try { history.replaceState(null,"","#teacher"); } catch(err){} });
+  });
+  el("endpointInput").value = getEndpoint();
+  el("saveEndpointBtn").addEventListener("click", function(){
+    var v = cleanSpaces(el("endpointInput").value);
+    var st = el("wizardStatus");
+    if(v && v.indexOf("http") !== 0){
+      st.textContent = "⚠ Похоже, это не адрес: нужен https://script.google.com/macros/s/.../exec";
+      return;
+    }
+    try { if(v) localStorage.setItem(LS_ENDPOINT_KEY, v); else localStorage.removeItem(LS_ENDPOINT_KEY); } catch(e){}
+    if(v){
+      var warnNoExec = v.indexOf("/exec") === -1 ? " ⚠ В адресе нет /exec — нужен именно опубликованный адрес, заканчивающийся на /exec (не /dev)." : "";
+      st.textContent = "✓ Адрес сохранён на этом устройстве." + warnNoExec + " Теперь пройдите тест выше с тестовой фамилией — строка появится в вашей таблице. И пришлите этот /exec-адрес в чат ассистенту, чтобы адрес получили телефоны учеников.";
+    } else {
+      st.textContent = "Адрес очищен на этом устройстве.";
+    }
+  });
+  el("endpointInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); el("saveEndpointBtn").click(); } });
+  el("copyCodeBtn").addEventListener("click", function(){
+    var st = el("wizardStatus");
+    var fallback = function(msg){ window.open("google-apps-script/Code.gs", "_blank"); st.textContent = msg; };
+    if(typeof fetch !== "function"){ fallback("Открыл код в новой вкладке: выделите всё (Ctrl+A) и скопируйте (Ctrl+C), затем вставьте в редактор Apps Script."); return; }
+    fetch("google-apps-script/Code.gs").then(function(r){ if(!r.ok) throw new Error(String(r.status)); return r.text(); }).then(function(code){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(function(){
+          st.textContent = "✓ Code.gs скопирован в буфер обмена. В редакторе Apps Script: удалите пример кода и вставьте (Ctrl+V), затем сохраните.";
+        }, function(){ fallback("Скопируйте код из открывшейся вкладки (Ctrl+A, Ctrl+C) и вставьте в редактор Apps Script."); });
+      } else {
+        fallback("Скопируйте код из открывшейся вкладки (Ctrl+A, Ctrl+C) и вставьте в редактор Apps Script.");
+      }
+    }).catch(function(){ fallback("Откройте код по ссылке рядом с кнопкой, скопируйте его целиком и вставьте в редактор Apps Script."); });
   });
   el("teacherRefreshBtn").addEventListener("click", refreshTeacherFromSheet);
   el("teacherCsvBtn").addEventListener("click", downloadTeacherCsv);

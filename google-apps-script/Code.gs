@@ -15,8 +15,11 @@
  *   6) Скопируйте веб-адрес приложения (…/exec) и вставьте его в файл
  *      results-config.js на сайте в поле endpointUrl.
  *
- * Таблица, к которой привязан скрипт, НЕ должна удаляться. Скрипт работает
- * именно с той таблицей, из которой его открыли (getActiveSpreadsheet).
+ * Таблица, к которой привязан скрипт, НЕ должна удаляться. Скрипт определяет
+ * таблицу двумя способами: как привязанный к таблице (getActiveSpreadsheet)
+ * или по встроенному SHEET_ID ниже — поэтому можно развернуть его и как
+ * отдельный проект с https://script.google.com/home (Новый проект), и как
+ * привязанный через меню таблицы Расширения → Apps Script.
  *
  * Токен TEACHER_TOKEN ниже должен совпадать с teacherToken в results-config.js.
  * Это не секретная защита уровня банка: адрес скрипта и токен видны в коде
@@ -24,6 +27,7 @@
  */
 
 var TEACHER_TOKEN = "fo-8klass-2026";
+var SHEET_ID = "1UU2dm6__0Zf8XcuaUo2QXOnXKz5nEFRNp23Kd8kaq00"; // таблица результатов в Drive учителя
 var SHEET_NAME = ""; // "" = первый лист таблицы; можно указать имя листа
 var HEADERS = [
   "Фамилия, имя",
@@ -37,9 +41,14 @@ var HEADERS = [
 ];
 
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (e) { ss = null; }
+  if (!ss && SHEET_ID) {
+    // Отдельный (не привязанный) проект: открываем таблицу по её ID.
+    ss = SpreadsheetApp.openById(SHEET_ID);
+  }
   if (!ss) {
-    throw new Error("Скрипт нужно запускать из Google-таблицы: Расширения → Apps Script");
+    throw new Error("Не открылась таблица результатов: проверьте SHEET_ID в коде");
   }
   var sh = SHEET_NAME ? ss.getSheetByName(SHEET_NAME) : ss.getSheets()[0];
   if (!sh) throw new Error("Лист таблицы не найден");
