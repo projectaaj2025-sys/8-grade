@@ -7,6 +7,13 @@
 **«Результаты ФО — 8 класс §26 (соединение проводников)»**
 https://docs.google.com/spreadsheets/d/1UU2dm6__0Zf8XcuaUo2QXOnXKz5nEFRNp23Kd8kaq00/edit?usp=drivesdk
 
+Готовый код скрипта — файлом в том же Drive (открыть, скопировать текст целиком):
+**«Code.gs — приём результатов в таблицу (8 класс §26)»**
+https://drive.google.com/file/d/1YHBe0k2_unf_IgPO2zFlIx1qEWfuQ1MP/view?usp=drivesdk
+
+QR-код учеников ведёт на опубликованный сайт https://projectaaj2025-sys.github.io/8-grade/
+(файл `qr-lesson.png` в репозитории сайта — тот же код для печати).
+
 ## Шаги
 
 1. Откройте таблицу выше → меню **Расширения → Apps Script**.
