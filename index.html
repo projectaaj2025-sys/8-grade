@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8 класс · §26. Последовательное и параллельное соединение проводников — Физика-Квест</title>
+<meta name="description" content="Чистый урок по теме «Последовательное и параллельное соединение проводников» (8 класс, §26): теория, схемы, примеры, мини-лаборатория и формативное оценивание — 10 случайных вопросов из всей базы заданий Физика-Квеста.">
+<style>
+  :root{
+    --ink:#1e293b; --muted:#64748b; --line:#e2e8f0; --bg:#f4f7fb; --card:#ffffff;
+    --blue:#1d4ed8; --blue-dark:#1e40af; --series:#c2410c; --series-bg:#fff3ea;
+    --parallel:#0f766e; --parallel-bg:#e9f7f4; --ok:#15803d; --ok-bg:#eaf7ee;
+    --bad:#b91c1c; --bad-bg:#fdecec; --radius:16px;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:var(--blue)}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  /* ---------- шапка ---------- */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+  .brand{font-weight:800;font-size:1.02rem;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--blue)}
+  nav.quick{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  nav.quick a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:600;padding:6px 10px;border-radius:999px}
+  nav.quick a:hover{background:#eef2ff;color:var(--blue-dark)}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px;font-size:1rem;transition:transform .08s ease, background .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--blue);color:var(--blue-dark)}
+  .btn-small{padding:9px 14px;font-size:.92rem;border-radius:10px}
+  .btn-original{background:#0f172a;color:#fff}
+  .btn-original:hover{background:#1e293b}
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 8px}
+  .badge{display:inline-block;background:#e0e7ff;color:var(--blue-dark);font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+  h1{font-size:2.15rem;line-height:1.18;margin:0 0 12px;max-width:760px}
+  h1 .s{color:var(--series)} h1 .p{color:var(--parallel)}
+  .lead{font-size:1.12rem;color:#334155;max-width:800px;margin:0 0 18px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:600;color:#334155}
+  .chip b{color:var(--blue-dark)}
+  .ohm{background:#fff;border:1px dashed #93c5fd;border-radius:var(--radius);padding:14px 18px;margin:22px 0 0;font-size:.98rem}
+  .ohm b{color:var(--blue-dark)}
+  /* ---------- секции и карточки ---------- */
+  section{padding:30px 0 6px}
+  h2{font-size:1.55rem;margin:0 0 6px}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-size:1rem;margin-right:10px;vertical-align:middle}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:820px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr} h1{font-size:1.7rem}}
+  .conn{border-top:6px solid}
+  .conn.series{border-color:var(--series);background:linear-gradient(180deg,var(--series-bg),#fff 45%)}
+  .conn.parallel{border-color:var(--parallel);background:linear-gradient(180deg,var(--parallel-bg),#fff 45%)}
+  .conn h3{margin:2px 0 4px;font-size:1.25rem}
+  .conn.series h3{color:var(--series)} .conn.parallel h3{color:var(--parallel)}
+  .conn .essence{font-weight:700;margin:0 0 10px}
+  .scheme{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0 14px}
+  .formula{background:#0f172a;color:#f8fafc;border-radius:12px;padding:14px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.02rem;line-height:1.7;overflow-x:auto;white-space:nowrap}
+  .formula .lab{color:#93c5fd;font-family:inherit}
+  ul.rules{margin:12px 0 0;padding-left:20px}
+  ul.rules li{margin:5px 0}
+  .hook{margin-top:14px;border-radius:12px;padding:12px 16px;font-weight:600}
+  .hook.series{background:#ffedd5} .hook.parallel{background:#ccfbf1}
+  /* ---------- таблица ---------- */
+  .tblwrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;background:#fff}
+  th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+  thead th{background:#eef2ff;color:var(--blue-dark);font-size:.98rem}
+  tbody th{background:#f8fafc;font-weight:700;white-space:nowrap}
+  td.s{background:var(--series-bg)} td.p{background:var(--parallel-bg)}
+  /* ---------- примеры ---------- */
+  .example h3{margin:0 0 4px;font-size:1.08rem}
+  .example .task{color:#334155;margin:0 0 10px}
+  ol.steps{margin:0;padding-left:22px}
+  ol.steps li{margin:6px 0}
+  .answer{display:inline-block;margin-top:10px;background:var(--ok-bg);color:var(--ok);font-weight:800;border-radius:10px;padding:7px 14px}
+  /* ---------- мини-лаборатория ---------- */
+  .lab-controls{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media (max-width:820px){.lab-controls{grid-template-columns:1fr}}
+  .mode-switch{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .mode-btn{cursor:pointer;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:1rem;color:var(--muted)}
+  .mode-btn[aria-pressed="true"].m-series{border-color:var(--series);color:var(--series);background:var(--series-bg)}
+  .mode-btn[aria-pressed="true"].m-parallel{border-color:var(--parallel);color:var(--parallel);background:var(--parallel-bg)}
+  .slider-row{margin:14px 0}
+  .slider-row label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:4px}
+  .slider-row label output{color:var(--blue-dark);font-variant-numeric:tabular-nums}
+  input[type="range"]{width:100%;accent-color:var(--blue)}
+  .lab-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .out-box{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#f8fafc}
+  .out-box .k{font-size:.82rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+  .out-box .v{font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .lab-formula{margin-top:14px}
+  /* ---------- формативное оценивание ---------- */
+  .quiz-card{border-top:6px solid var(--blue)}
+  .quiz-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .q-progress{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0 18px}
+  .q-progress>div{height:100%;background:var(--blue);width:0%;transition:width .35s ease}
+  .q-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .q-head .count{font-weight:800;color:var(--blue-dark)}
+  .q-head .score{color:var(--muted);font-weight:700}
+  .q-text{font-size:1.18rem;font-weight:650;margin:10px 0 16px;white-space:pre-line}
+  .opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:9px 0;cursor:pointer;background:#fff;font-size:1.02rem}
+  .opt:hover{border-color:#93c5fd}
+  .opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+  .opt.is-correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
+  .opt.is-dim{opacity:.75}
+  .txt-in{width:100%;font-size:1.05rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px}
+  .txt-in:focus{outline:2px solid #93c5fd;border-color:var(--blue)}
+  .unit-tag{font-weight:700;color:var(--muted);margin-left:8px}
+  .match-row{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:12px;align-items:center;margin:10px 0}
+  .match-row .left{font-weight:700;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+  .match-row select{width:100%;font-size:1rem;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+  .match-row select.is-correct{border-color:var(--ok);background:var(--ok-bg)}
+  .match-row select.is-wrong{border-color:var(--bad);background:var(--bad-bg)}
+  @media (max-width:640px){.match-row{grid-template-columns:1fr;gap:6px}}
+  .quiz-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+  .hint-box{margin-top:14px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 16px}
+  .feedback{margin-top:16px;border-radius:12px;padding:14px 18px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--ok-bg);border:1px solid #86efac}
+  .feedback.bad{background:var(--bad-bg);border:1px solid #fca5a5}
+  .feedback .verdict{font-size:1.1rem;font-weight:800}
+  .feedback.ok .verdict{color:var(--ok)} .feedback.bad .verdict{color:var(--bad)}
+  .feedback p{margin:7px 0 0}
+  .feedback .correct-ans{font-weight:700}
+  .shake{animation:shake .3s ease}
+  @keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+  .final-score{font-size:2.6rem;font-weight:900;color:var(--blue-dark);line-height:1.1}
+  .final-msg{font-size:1.12rem;margin:8px 0 4px}
+  .review{margin-top:20px;display:grid;gap:12px}
+  .review-item{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:13px 17px;background:#fff}
+  .review-item.ok{border-left-color:var(--ok)} .review-item.bad{border-left-color:var(--bad)}
+  .review-item .rq{font-weight:700;margin:0 0 5px}
+  .review-item p{margin:3px 0;font-size:.95rem}
+  .review-item .exp{color:var(--muted)}
+  .hidden{display:none !important}
+  .note{font-size:.92rem;color:var(--muted)}
+  footer{margin:44px 0 0;border-top:1px solid var(--line);background:#fff}
+  .foot-in{padding:24px 0 34px;font-size:.95rem;color:var(--muted)}
+  .foot-in a{font-weight:700}
+  .src-box{background:#eef2ff;border-radius:12px;padding:14px 18px;margin-top:12px;color:#1e3a8a;word-break:break-all}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">⚡ Физика · <span>8 класс</span></a>
+    <nav class="quick" aria-label="Разделы урока">
+      <a href="#theory">Теория</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#examples">Примеры</a>
+      <a href="#lab">Мини-лаборатория</a>
+      <a href="#quiz">Формативное оценивание</a>
+    </nav>
+    <a class="btn btn-original btn-small" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">Оригинальный сайт ↗</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <span class="badge">8 класс · §26 · Электрический ток</span>
+    <h1><span class="s">Последовательное</span> и <span class="p">параллельное</span> соединение проводников</h1>
+    <p class="lead">Один чистый урок по одной теме: две схемы, все формулы для тока, напряжения и сопротивления,
+      сравнение в таблице, разобранные примеры, мини-лаборатория и проверка — <b>10 вопросов для формативного оценивания</b>.
+      Вопросы случайно выбираются из всей базы заданий темы (26 заданий) на оригинальном сайте «Физика-Квест».</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#quiz">✍ Перейти к формативному оцениванию (10 вопросов)</a>
+      <a class="btn btn-ghost" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">🌐 Открыть оригинальный сайт «Физика-Квест» ↗</a>
+    </div>
+    <div class="chips">
+      <span class="chip">🎯 Цель: различать соединения и считать <b>R</b>, <b>I</b>, <b>U</b></span>
+      <span class="chip">⏱ Вопросы: <b>10 случайных из 26</b></span>
+      <span class="chip">🔁 Новый вариант — по кнопке ниже</span>
+    </div>
+    <div class="ohm">🧭 <b>Сначала вспомним закон Ома для участка цепи:</b> &nbsp;<b>I = U / R</b>, &nbsp;U = I·R, &nbsp;R = U / I.
+      Всё остальное в этом уроке — только способы сложить токи, напряжения и сопротивления.</div>
+  </div>
+
+  <!-- ================= ТЕОРИЯ ================= -->
+  <section id="theory">
+    <h2><span class="num">1</span>Теория: два способа соединить проводники</h2>
+    <p class="sub">Элементы цепи можно поставить <b>один за другим</b> (один путь для тока) или <b>рядом, ветвями</b> (несколько путей).
+      От этого зависят все правила для I, U и R.</p>
+
+    <div class="grid2">
+      <!-- Последовательное -->
+      <article class="card conn series">
+        <h3>🔗 Последовательное соединение</h3>
+        <p class="essence">Элементы стоят друг за другом — ток идёт по одному пути и нигде не разветвляется.</p>
+        <svg class="scheme" viewBox="0 0 520 190" role="img" aria-label="Схема последовательного соединения двух резисторов">
+          <title>Последовательное соединение: I одинаков, U = U₁ + U₂, R = R₁ + R₂</title>
+          <rect x="30" y="25" width="460" height="130" fill="none" stroke="#334155" stroke-width="3"/>
+          <!-- резистор 1 -->
+          <polyline points="120,25 132,12 144,38 156,12 168,38 180,12 192,25" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+          <!-- резистор 2 -->
+          <polyline points="300,25 312,12 324,38 336,12 348,38 360,12 372,25" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+          <!-- батарея на нижней стороне -->
+          <line x1="238" y1="155" x2="262" y2="155" stroke="#334155" stroke-width="6"/>
+          <line x1="264" y1="143" x2="264" y2="167" stroke="#334155" stroke-width="3"/>
+          <line x1="276" y1="148" x2="276" y2="162" stroke="#334155" stroke-width="6"/>
+          <line x1="278" y1="155" x2="320" y2="155" stroke="#334155" stroke-width="3"/>
+          <text x="152" y="72" font-size="19" font-weight="700" fill="#c2410c">R₁</text>
+          <text x="332" y="72" font-size="19" font-weight="700" fill="#c2410c">R₂</text>
+          <text x="228" y="128" font-size="18" fill="#334155">U</text>
+          <text x="228" y="188" font-size="16" fill="#64748b">источник</text>
+          <!-- стрелка тока -->
+          <line x1="200" y1="97" x2="262" y2="97" stroke="#1d4ed8" stroke-width="3"/>
+          <polygon points="262,97 250,90 250,104" fill="#1d4ed8"/>
+          <text x="214" y="86" font-size="19" font-weight="700" fill="#1d4ed8">I</text>
+          <text x="60" y="72" font-size="16" fill="#64748b">U₁</text>
+          <text x="420" y="72" font-size="16" fill="#64748b">U₂</text>
+        </svg>
+        <div class="formula">
+          <span class="lab">ток:</span> &nbsp;I = I₁ = I₂ = … = I<sub>n</sub><br>
+          <span class="lab">напряжение:</span> &nbsp;U = U₁ + U₂ + … + U<sub>n</sub><br>
+          <span class="lab">сопротивление:</span> &nbsp;R = R₁ + R₂ + … + R<sub>n</sub>
+        </div>
+        <ul class="rules">
+          <li><b>Сила тока одинакова</b> на всех участках: разветвляться негде.</li>
+          <li><b>Напряжение делится</b> между элементами пропорционально сопротивлениям: U₁/U₂ = R₁/R₂. Больше сопротивление — больше падение напряжения.</li>
+          <li>Общее сопротивление <b>больше самого большого</b> из сопротивлений.</li>
+          <li>n одинаковых резисторов: <b>R = n·R₁</b>.</li>
+        </ul>
+        <div class="hook series">💡 Запомни: <b>последовательно — «по очереди»</b>: один ток, напряжения складываются.</div>
+      </article>
+
+      <!-- Параллельное -->
+      <article class="card conn parallel">
+        <h3>🌿 Параллельное соединение</h3>
+        <p class="essence">Элементы подключены между одними и теми же двумя точками — ток разветвляется по параллельным ветвям.</p>
+        <svg class="scheme" viewBox="0 0 520 190" role="img" aria-label="Схема параллельного соединения двух резисторов">
+          <title>Параллельное соединение: U одинаково, I = I₁ + I₂, 1/R = 1/R₁ + 1/R₂</title>
+          <!-- левая и правая шины -->
+          <line x1="90" y1="25" x2="90" y2="155" stroke="#334155" stroke-width="3"/>
+          <line x1="430" y1="25" x2="430" y2="155" stroke="#334155" stroke-width="3"/>
+          <!-- верхняя ветвь -->
+          <line x1="90" y1="45" x2="180" y2="45" stroke="#334155" stroke-width="3"/>
+          <polyline points="180,45 192,32 204,58 216,32 228,58 240,32 252,45" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="252" y1="45" x2="430" y2="45" stroke="#334155" stroke-width="3"/>
+          <text x="208" y="82" font-size="19" font-weight="700" fill="#0f766e">R₁</text>
+          <line x1="285" y1="45" x2="345" y2="45" stroke="#1d4ed8" stroke-width="3"/>
+          <polygon points="345,45 333,38 333,52" fill="#1d4ed8"/>
+          <text x="302" y="34" font-size="18" font-weight="700" fill="#1d4ed8">I₁</text>
+          <!-- нижняя ветвь -->
+          <line x1="90" y1="105" x2="180" y2="105" stroke="#334155" stroke-width="3"/>
+          <polyline points="180,105 192,92 204,118 216,92 228,118 240,92 252,105" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="252" y1="105" x2="430" y2="105" stroke="#334155" stroke-width="3"/>
+          <text x="208" y="142" font-size="19" font-weight="700" fill="#0f766e">R₂</text>
+          <line x1="285" y1="105" x2="345" y2="105" stroke="#1d4ed8" stroke-width="3"/>
+          <polygon points="345,105 333,98 333,112" fill="#1d4ed8"/>
+          <text x="302" y="94" font-size="18" font-weight="700" fill="#1d4ed8">I₂</text>
+          <!-- источник снизу -->
+          <line x1="90" y1="155" x2="215" y2="155" stroke="#334155" stroke-width="3"/>
+          <line x1="215" y1="155" x2="250" y2="155" stroke="#334155" stroke-width="6"/>
+          <line x1="252" y1="143" x2="252" y2="167" stroke="#334155" stroke-width="3"/>
+          <line x1="262" y1="148" x2="262" y2="162" stroke="#334155" stroke-width="6"/>
+          <line x1="264" y1="155" x2="430" y2="155" stroke="#334155" stroke-width="3"/>
+          <text x="238" y="186" font-size="16" fill="#64748b">источник · U</text>
+          <circle cx="90" cy="45" r="6" fill="#1d4ed8"/><circle cx="90" cy="105" r="6" fill="#1d4ed8"/>
+          <circle cx="430" cy="45" r="6" fill="#1d4ed8"/><circle cx="430" cy="105" r="6" fill="#1d4ed8"/>
+          <text x="105" y="40" font-size="15" fill="#64748b">узел</text>
+        </svg>
+        <div class="formula">
+          <span class="lab">напряжение:</span> &nbsp;U = U₁ = U₂ = … = U<sub>n</sub><br>
+          <span class="lab">ток:</span> &nbsp;I = I₁ + I₂ + … + I<sub>n</sub><br>
+          <span class="lab">сопротивление:</span> &nbsp;1/R = 1/R₁ + 1/R₂ + … + 1/R<sub>n</sub><br>
+          <span class="lab">для двух:</span> &nbsp;R = R₁·R₂ / (R₁ + R₂)
+        </div>
+        <ul class="rules">
+          <li><b>Напряжение одинаково</b> на всех ветвях: все ветви подключены к одним и тем же узлам.</li>
+          <li><b>Общий ток делится:</b> I = I₁ + I₂ + … Больше сопротивление ветви — меньше её ток (I₁/I₂ = R₂/R₁).</li>
+          <li>Общее сопротивление <b>меньше самого маленького</b> сопротивления ветвей.</li>
+          <li>n одинаковых резисторов: <b>R = R₁ / n</b>.</li>
+        </ul>
+        <div class="hook parallel">💡 Запомни: <b>параллельно — «рядом, ветвями»</b>: одно напряжение, токи складываются.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= СРАВНЕНИЕ ================= -->
+  <section id="compare">
+    <h2><span class="num">2</span>Сравнение в одной таблице</h2>
+    <p class="sub">Если выучить только эту таблицу и формулы выше — все 10 вопросов формативного оценивания станут заметно проще.</p>
+    <div class="card" style="padding:6px 6px">
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr><th style="width:22%">Величина</th><th>🔗 Последовательное</th><th>🌿 Параллельное</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Путь тока</th><td class="s">Один путь, без разветвлений</td><td class="p">Несколько параллельных ветвей</td></tr>
+            <tr><th>Сила тока</th><td class="s"><b>I = I₁ = I₂ = …</b> — одинакова везде</td><td class="p"><b>I = I₁ + I₂ + …</b> — делится по ветвям</td></tr>
+            <tr><th>Напряжение</th><td class="s"><b>U = U₁ + U₂ + …</b> — делится между элементами</td><td class="p"><b>U = U₁ = U₂ = …</b> — одинаково на ветвях</td></tr>
+            <tr><th>Сопротивление</th><td class="s"><b>R = R₁ + R₂ + …</b> (больше наибольшего)</td><td class="p"><b>1/R = 1/R₁ + 1/R₂ + …</b> (меньше наименьшего)</td></tr>
+            <tr><th>n одинаковых резисторов R₁</th><td class="s">R = n·R₁</td><td class="p">R = R₁ / n</td></tr>
+            <tr><th>Один элемент перегорел</th><td class="s">Цепь размыкается — гаснут все (старые ёлочные гирлянды)</td><td class="p">Гаснет только эта ветвь, остальные работают</td></tr>
+            <tr><th>Где используют</th><td class="s">Гирлянды старого образца, добавочные резисторы, защита цепей</td><td class="p">Домашняя проводка, розетки, все бытовые приборы — работают независимо</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note" style="margin-top:12px">Смешанное соединение — это сочетание последовательного и параллельного участков в одной цепи.
+      Его считают по шагам: сначала находят общее сопротивление параллельного участка, а затем складывают его с последовательными сопротивлениями.</p>
+  </section>
+
+  <!-- ================= ПРИМЕРЫ ================= -->
+  <section id="examples">
+    <h2><span class="num">3</span>Разобранные примеры</h2>
+    <p class="sub">Каждый пример — ровно тот тип задач, который встречается в базе вопросов: сначала формула, потом подстановка чисел.</p>
+    <div class="grid2">
+      <article class="card example">
+        <h3>Пример 1 · Последовательно: общее сопротивление</h3>
+        <p class="task">Резисторы 2 Ом и 3 Ом соединены последовательно. Найдите общее сопротивление.</p>
+        <ol class="steps">
+          <li>При последовательном соединении сопротивления складываются: R = R₁ + R₂.</li>
+          <li>Подставляем: R = 2 Ом + 3 Ом.</li>
+        </ol>
+        <span class="answer">R = 5 Ом</span>
+      </article>
+      <article class="card example">
+        <h3>Пример 2 · Параллельно: общее сопротивление</h3>
+        <p class="task">Резисторы 4 Ом и 6 Ом соединены параллельно. Найдите общее сопротивление.</p>
+        <ol class="steps">
+          <li>Для двух резисторов: R = R₁·R₂ / (R₁ + R₂).</li>
+          <li>Подставляем: R = (4·6) / (4 + 6) = 24/10.</li>
+        </ol>
+        <span class="answer">R = 2,4 Ом &nbsp;(меньше меньшего из сопротивлений — как и должно быть)</span>
+      </article>
+      <article class="card example">
+        <h3>Пример 3 · Последовательно: как делится напряжение</h3>
+        <p class="task">Последовательно соединены резисторы 5 Ом и 10 Ом. Напряжение на первом — 10 В. Найдите напряжение на втором.</p>
+        <ol class="steps">
+          <li>Ток в цепи один: I = U₁/R₁ = 10 В / 5 Ом = 2 А.</li>
+          <li>Напряжение на втором: U₂ = I·R₂ = 2 А · 10 Ом = 20 В. Проверка: U = U₁ + U₂ = 30 В, а U₁/U₂ = R₁/R₂ = 1/2.</li>
+        </ol>
+        <span class="answer">U₂ = 20 В</span>
+      </article>
+      <article class="card example">
+        <h3>Пример 4 · Параллельно: как делится ток</h3>
+        <p class="task">Параллельно соединены резисторы R₁ = 2 Ом и R₂ = 4 Ом, общее напряжение 12 В. Во сколько раз ток в первом больше, чем во втором?</p>
+        <ol class="steps">
+          <li>Напряжение на ветвях одинаково: I₁ = U/R₁ = 12/2 = 6 А; I₂ = U/R₂ = 12/4 = 3 А.</li>
+          <li>Сравниваем: I₁/I₂ = 6/3 = 2. В меньшем сопротивлении ток больше во столько же раз.</li>
+        </ol>
+        <span class="answer">Ток в первом резисторе больше в 2 раза</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= МИНИ-ЛАБОРАТОРИЯ ================= -->
+  <section id="lab">
+    <h2><span class="num">4</span>Мини-лаборатория: покрути и посчитай</h2>
+    <p class="sub">Переключай тип соединения и двигай ползунки резисторов и напряжения источника. Значения на схеме и в карточках пересчитываются мгновенно — по тем же формулам, что в теории.</p>
+    <div class="card">
+      <div class="mode-switch" role="group" aria-label="Тип соединения">
+        <button type="button" class="mode-btn m-series" id="modeSeries" aria-pressed="true">🔗 Последовательное</button>
+        <button type="button" class="mode-btn m-parallel" id="modeParallel" aria-pressed="false">🌿 Параллельное</button>
+      </div>
+      <div class="lab-controls">
+        <div>
+          <svg class="scheme" id="labScheme" viewBox="0 0 520 190" role="img" aria-label="Схема мини-лаборатории">
+            <title>Интерактивная схема соединения</title>
+            <!-- последовательная группа -->
+            <g id="labSeries">
+              <rect x="30" y="25" width="460" height="130" fill="none" stroke="#334155" stroke-width="3"/>
+              <polyline points="120,25 132,12 144,38 156,12 168,38 180,12 192,25" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+              <polyline points="300,25 312,12 324,38 336,12 348,38 360,12 372,25" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="238" y1="155" x2="262" y2="155" stroke="#334155" stroke-width="6"/>
+              <line x1="264" y1="143" x2="264" y2="167" stroke="#334155" stroke-width="3"/>
+              <line x1="276" y1="148" x2="276" y2="162" stroke="#334155" stroke-width="6"/>
+              <line x1="278" y1="155" x2="490" y2="155" stroke="#334155" stroke-width="3"/>
+              <text id="labSeriesR1" x="138" y="72" font-size="17" font-weight="700" fill="#c2410c">R₁</text>
+              <text id="labSeriesR2" x="318" y="72" font-size="17" font-weight="700" fill="#c2410c">R₂</text>
+              <text id="labSeriesU1" x="52" y="72" font-size="15" fill="#64748b">U₁</text>
+              <text id="labSeriesU2" x="420" y="72" font-size="15" fill="#64748b">U₂</text>
+              <text id="labSeriesI" x="206" y="86" font-size="18" font-weight="700" fill="#1d4ed8">I</text>
+            </g>
+            <!-- параллельная группа -->
+            <g id="labParallel" class="hidden">
+              <line x1="90" y1="25" x2="90" y2="155" stroke="#334155" stroke-width="3"/>
+              <line x1="430" y1="25" x2="430" y2="155" stroke="#334155" stroke-width="3"/>
+              <line x1="90" y1="45" x2="180" y2="45" stroke="#334155" stroke-width="3"/>
+              <polyline points="180,45 192,32 204,58 216,32 228,58 240,32 252,45" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="252" y1="45" x2="430" y2="45" stroke="#334155" stroke-width="3"/>
+              <line x1="90" y1="105" x2="180" y2="105" stroke="#334155" stroke-width="3"/>
+              <polyline points="180,105 192,92 204,118 216,92 228,118 240,92 252,105" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="252" y1="105" x2="430" y2="105" stroke="#334155" stroke-width="3"/>
+              <line x1="90" y1="155" x2="215" y2="155" stroke="#334155" stroke-width="3"/>
+              <line x1="215" y1="155" x2="250" y2="155" stroke="#334155" stroke-width="6"/>
+              <line x1="252" y1="143" x2="252" y2="167" stroke="#334155" stroke-width="3"/>
+              <line x1="262" y1="148" x2="262" y2="162" stroke="#334155" stroke-width="6"/>
+              <line x1="264" y1="155" x2="430" y2="155" stroke="#334155" stroke-width="3"/>
+              <text id="labParallelR1" x="192" y="82" font-size="17" font-weight="700" fill="#0f766e">R₁</text>
+              <text id="labParallelR2" x="192" y="142" font-size="17" font-weight="700" fill="#0f766e">R₂</text>
+              <text id="labParallelI1" x="292" y="34" font-size="17" font-weight="700" fill="#1d4ed8">I₁</text>
+              <text id="labParallelI2" x="292" y="94" font-size="17" font-weight="700" fill="#1d4ed8">I₂</text>
+              <text x="348" y="82" font-size="15" fill="#64748b">U на обеих ветвях</text>
+            </g>
+          </svg>
+          <div class="formula lab-formula" id="labFormula">R = R₁ + R₂</div>
+        </div>
+        <div>
+          <div class="slider-row">
+            <label for="labR1">Сопротивление R₁ <output id="labR1Out">2 Ом</output></label>
+            <input type="range" id="labR1" min="1" max="20" step="1" value="2">
+          </div>
+          <div class="slider-row">
+            <label for="labR2">Сопротивление R₂ <output id="labR2Out">3 Ом</output></label>
+            <input type="range" id="labR2" min="1" max="20" step="1" value="3">
+          </div>
+          <div class="slider-row">
+            <label for="labU">Напряжение источника U <output id="labUOut">10 В</output></label>
+            <input type="range" id="labU" min="2" max="24" step="1" value="10">
+          </div>
+          <div class="lab-out" aria-live="polite">
+            <div class="out-box"><div class="k" id="labOutTotalRK">Общее сопротивление R</div><div class="v" id="labOutR">5 Ом</div></div>
+            <div class="out-box"><div class="k" id="labOutTotalIK">Общий ток I</div><div class="v" id="labOutI">2 А</div></div>
+            <div class="out-box"><div class="k" id="labOut1K">Напряжение U₁</div><div class="v" id="labOut1">4 В</div></div>
+            <div class="out-box"><div class="k" id="labOut2K">Напряжение U₂</div><div class="v" id="labOut2">6 В</div></div>
+          </div>
+          <p class="note" id="labNote" style="margin-top:12px">Последовательно: ток один и тот же, а напряжение источника делится между резисторами пропорционально их сопротивлениям.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ФОРМАТИВНОЕ ОЦЕНИВАНИЕ ================= -->
+  <section id="quiz">
+    <h2><span class="num">5</span>Формативное оценивание: 10 вопросов</h2>
+    <p class="sub">Каждый запуск случайно собирает <b>ровно 10 заданий из всей базы темы</b> — всех <span id="poolCount">26</span> заданий §26
+      с оригинального сайта (выборка, тестирование, числовые задачи, сопоставление и др.). Повторный запуск даёт новый вариант.</p>
+
+    <div class="card quiz-card">
+      <!-- старт -->
+      <div id="quizStart">
+        <div class="quiz-meta">
+          <span class="chip">❓ Вопросов в варианте: <b>10</b></span>
+          <span class="chip">🗄 База темы: <b><span class="poolCountInline">26</span> заданий</b></span>
+          <span class="chip">🎲 Выборка случайная, без повторов внутри варианта</span>
+        </div>
+        <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказка балл не снижает,
+          после ответа сразу показывается объяснение. В конце — разбор всех ошибок и ссылка на оригинальный сайт для тренировки.</p>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="startQuizBtn">✍ Начать: случайно 10 вопросов из всей базы</button>
+          <a class="btn btn-original" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">Тренироваться на оригинальном сайте ↗</a>
+        </div>
+        <p class="note" id="quizLoadError" style="color:var(--bad);font-weight:700"></p>
+      </div>
+
+      <!-- ход тестирования -->
+      <div id="quizRun" class="hidden">
+        <div class="q-head">
+          <span class="count" id="qCount">Вопрос 1 из 10</span>
+          <span class="score" id="qScore">Верно: 0</span>
+        </div>
+        <div class="q-progress" aria-hidden="true"><div id="qBar"></div></div>
+        <div class="quiz-meta" id="qMeta"></div>
+        <p class="q-text" id="qText"></p>
+        <div id="qAnswers"></div>
+        <div class="hint-box hidden" id="qHintBox">💡 <span id="qHint"></span></div>
+        <div class="feedback" id="qFeedback" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-ghost btn-small" id="qHintBtn">💡 Подсказка</button>
+          <button type="button" class="btn btn-primary" id="qCheckBtn">Проверить</button>
+          <button type="button" class="btn btn-primary hidden" id="qNextBtn">Далее →</button>
+        </div>
+      </div>
+
+      <!-- результат -->
+      <div id="quizFinal" class="hidden">
+        <p class="note" style="margin:0">Формативное оценивание завершено · тема «Последовательное и параллельное соединение проводников»</p>
+        <div class="final-score" id="finalScore">0 / 10</div>
+        <p class="final-msg" id="finalMsg"></p>
+        <p class="note" id="finalIds"></p>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="newVariantBtn">🔁 Новый вариант: ещё 10 случайных из базы</button>
+          <button type="button" class="btn btn-ghost" id="retrySameBtn">↺ Пройти эти же 10 ещё раз</button>
+          <a class="btn btn-original" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">🌐 Оригинальный сайт «Физика-Квест» (8 класс) ↗</a>
+        </div>
+        <h3 style="margin:22px 0 4px">Разбор ответов</h3>
+        <div class="review" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div><b>8 класс · §26.</b> Последовательное и параллельное соединение проводников — чистый урок без игры: только теория по этой теме и формативное оценивание.</div>
+    <div class="src-box">
+      🔗 Оригинальный сайт «Физика-Квест» (8 класс):<br>
+      <a href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8</a><br>
+      Репозиторий оригинала: <a href="https://github.com/projectaaj2025-sys/physics-quest" target="_blank" rel="noopener">github.com/projectaaj2025-sys/physics-quest</a>
+    </div>
+    <p style="margin-top:14px">Задания формативного оценивания взяты из полной базы темы p26 оригинального сайта
+      (файлы <code>8/tasks.js</code> и <code>8/content.js</code>) и при каждом запуске выбираются случайно: вариант состоит из 10 заданий из 26.
+      Подробнее о сборке — в README.md этого репозитория.</p>
+  </div>
+</footer>
+
+<script src="questions.js"></script>
+<script>
+(function(){
+  "use strict";
+  var ORIGINAL_URL = "https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8";
+  var QUIZ_SIZE = 10;
+
+  /* ================= число: запятая как разделитель ================= */
+  function fmt(x){
+    if(!isFinite(x)) return "—";
+    var r = Math.round(x*100)/100;
+    var s = String(r).replace(".", ",");
+    return s;
+  }
+
+  /* ================= МИНИ-ЛАБОРАТОРИЯ ================= */
+  var labMode = "series";
+  var el = function(id){ return document.getElementById(id); };
+  function labUpdate(){
+    var R1 = parseFloat(el("labR1").value), R2 = parseFloat(el("labR2").value), U = parseFloat(el("labU").value);
+    el("labR1Out").textContent = fmt(R1) + " Ом";
+    el("labR2Out").textContent = fmt(R2) + " Ом";
+    el("labUOut").textContent = fmt(U) + " В";
+    var R, I, v1, v2, k1, k2, note;
+    if(labMode === "series"){
+      R = R1 + R2; I = U / R; v1 = I * R1; v2 = I * R2;
+      k1 = "Напряжение U₁"; k2 = "Напряжение U₂";
+      note = "Последовательно: ток один и тот же (I = U/R), а напряжение источника делится между резисторами пропорционально их сопротивлениям.";
+      el("labFormula").textContent = "R = R₁ + R₂ = " + fmt(R1) + " + " + fmt(R2) + " = " + fmt(R) + " Ом";
+      el("labSeriesI").textContent = "I = " + fmt(I) + " А";
+      el("labSeriesR1").textContent = "R₁=" + fmt(R1) + " Ом";
+      el("labSeriesR2").textContent = "R₂=" + fmt(R2) + " Ом";
+      el("labSeriesU1").textContent = "U₁=" + fmt(v1) + " В";
+      el("labSeriesU2").textContent = "U₂=" + fmt(v2) + " В";
+    } else {
+      R = (R1 * R2) / (R1 + R2); I = U / R; v1 = U / R1; v2 = U / R2;
+      k1 = "Ток в ветви 1 · I₁"; k2 = "Ток в ветви 2 · I₂";
+      note = "Параллельно: напряжение на обеих ветвях равно U источника, а общий ток делится: I = I₁ + I₂. Общее сопротивление меньше меньшего из R₁ и R₂.";
+      el("labFormula").textContent = "R = R₁·R₂/(R₁+R₂) = (" + fmt(R1) + "·" + fmt(R2) + ")/(" + fmt(R1) + "+" + fmt(R2) + ") = " + fmt(R) + " Ом";
+      el("labParallelR1").textContent = "R₁=" + fmt(R1) + " Ом";
+      el("labParallelR2").textContent = "R₂=" + fmt(R2) + " Ом";
+      el("labParallelI1").textContent = "I₁=" + fmt(v1) + " А";
+      el("labParallelI2").textContent = "I₂=" + fmt(v2) + " А";
+    }
+    el("labOutR").textContent = fmt(R) + " Ом";
+    el("labOutI").textContent = fmt(I) + " А";
+    el("labOut1K").textContent = k1; el("labOut1").textContent = fmt(v1) + (labMode==="series" ? " В" : " А");
+    el("labOut2K").textContent = k2; el("labOut2").textContent = fmt(v2) + (labMode==="series" ? " В" : " А");
+    el("labNote").textContent = note;
+  }
+  function labSetMode(mode){
+    labMode = mode;
+    el("modeSeries").setAttribute("aria-pressed", mode==="series" ? "true" : "false");
+    el("modeParallel").setAttribute("aria-pressed", mode==="parallel" ? "true" : "false");
+    el("labSeries").classList.toggle("hidden", mode!=="series");
+    el("labParallel").classList.toggle("hidden", mode!=="parallel");
+    labUpdate();
+  }
+  el("modeSeries").addEventListener("click", function(){ labSetMode("series"); });
+  el("modeParallel").addEventListener("click", function(){ labSetMode("parallel"); });
+  ["labR1","labR2","labU"].forEach(function(id){ el(id).addEventListener("input", labUpdate); });
+  labUpdate();
+
+  /* ================= БАЗА ВОПРОСОВ ================= */
+  var POOL = (window.P26_QUESTIONS || []);
+  var poolEls = [el("poolCount")];
+  document.querySelectorAll(".poolCountInline").forEach(function(n){ poolEls.push(n); });
+  poolEls.forEach(function(n){ if(n) n.textContent = POOL.length || "26"; });
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function sampleQuiz(size){
+    return shuffle(POOL).slice(0, Math.min(size, POOL.length));
+  }
+  function normalizeText(s){
+    return String(s||"")
+      .toLowerCase()
+      .replace(/ё/g,"е")
+      .replace(/[₁]/g,"1").replace(/[₂]/g,"2").replace(/[₃]/g,"3").replace(/[₄]/g,"4")
+      .replace(/[ₙ]/g,"n").replace(/_/g,"")
+      .replace(/[^\p{L}\p{N}\s]/gu," ")
+      .replace(/\s+/g," ").trim();
+  }
+  function parseNumber(s){
+    if(s===null||s===undefined) return NaN;
+    var m = String(s).replace(/\u2212/g,"-").replace(",", ".").match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : NaN;
+  }
+  var TYPE_LABELS = {
+    "multiple-choice":"Выбор одного ответа", "true-false":"Верно / неверно",
+    "numeric":"Числовой ответ", "fill-blank":"Впишите слово",
+    "short-answer":"Краткий ответ", "multi-select":"Выбор нескольких ответов", "matching":"Сопоставление"
+  };
+
+  /* Подготовка задания: перемешиваем варианты, пересчитываем правильный индекс */
+  function prepare(raw){
+    var item = JSON.parse(JSON.stringify(raw));
+    item._options = null; item._correctIdx = null;
+    if(item.type === "multiple-choice" || item.type === "multi-select"){
+      var order = shuffle(item.options.map(function(_,i){ return i; }));
+      item._options = order.map(function(i){ return item.options[i]; });
+      if(Array.isArray(item.correctAnswer)){
+        item._correctIdxs = item.correctAnswer.map(function(ci){ return order.indexOf(ci); }).sort(function(a,b){return a-b;});
+      } else {
+        item._correctIdx = order.indexOf(item.correctAnswer);
+      }
+    } else if(item.type === "matching"){
+      var rightOrder = shuffle(item.pairs.right.map(function(_,i){ return i; }));
+      item._right = rightOrder.map(function(i){ return item.pairs.right[i]; });
+      item._correctRight = item.correctPairs.slice().sort(function(a,b){return a[0]-b[0];})
+        .map(function(pr){ return rightOrder.indexOf(pr[1]); });
+    }
+    item._correctText = correctTextOf(item, raw);
+    return item;
+  }
+  function correctTextOf(item, raw){
+    if(item.type === "multiple-choice") return raw.options[raw.correctAnswer];
+    if(item.type === "multi-select") return raw.correctAnswer.map(function(i){ return raw.options[i]; }).join("; ");
+    if(item.type === "true-false") return raw.correctAnswer ? "Верно" : "Неверно";
+    if(item.type === "numeric") return fmt(raw.correctAnswer) + (raw.unit ? " " + raw.unit : "");
+    if(item.type === "fill-blank" || item.type === "short-answer"){
+      var arr = (raw.correctAnswer && raw.correctAnswer.ru) || [];
+      return arr[0] || "";
+    }
+    if(item.type === "matching"){
+      return raw.correctPairs.slice().sort(function(a,b){return a[0]-b[0];})
+        .map(function(pr){ return raw.pairs.left[pr[0]] + " — " + raw.pairs.right[pr[1]]; }).join("; ");
+    }
+    return "";
+  }
+
+  /* ================= СОСТОЯНИЕ ТЕСТА ================= */
+  var quiz = { items: [], idx: 0, score: 0, records: [], current: null, answered: false, hintUsed: false };
+
+  function showView(which){
+    el("quizStart").classList.toggle("hidden", which!=="start");
+    el("quizRun").classList.toggle("hidden", which!=="run");
+    el("quizFinal").classList.toggle("hidden", which!=="final");
+  }
+  function startWith(rawItems){
+    if(!POOL.length){
+      el("quizLoadError").textContent = "Не удалось загрузить базу вопросов (questions.js). Проверьте, что файлы лежат рядом, и обновите страницу.";
+      return;
+    }
+    quiz.items = rawItems.map(prepare);
+    quiz.idx = 0; quiz.score = 0; quiz.records = [];
+    showView("run");
+    renderQuestion();
+    var quizSec = el("quiz");
+    if(quizSec && quizSec.scrollIntoView){ quizSec.scrollIntoView({behavior:"smooth", block:"start"}); }
+  }
+  function renderQuestion(){
+    var item = quiz.items[quiz.idx];
+    quiz.current = item; quiz.answered = false; quiz.hintUsed = false;
+    el("qCount").textContent = "Вопрос " + (quiz.idx+1) + " из " + quiz.items.length;
+    el("qScore").textContent = "Верно: " + quiz.score;
+    el("qBar").style.width = (quiz.idx / quiz.items.length * 100) + "%";
+    var diff = item.difficulty === 1 ? "базовый уровень" : "повышенный уровень";
+    el("qMeta").innerHTML = '<span class="chip">' + (TYPE_LABELS[item.type] || item.type) + '</span>' +
+      '<span class="chip">' + diff + '</span>' + (item.formula ? '<span class="chip">Формула-подсказка после ответа: <b>' + escapeHtml(item.formula) + '</b></span>' : '');
+    el("qText").textContent = item.question;
+    var box = el("qAnswers"); box.innerHTML = "";
+    el("qHintBox").classList.add("hidden");
+    el("qHint").textContent = item.hint || "";
+    var fb = el("qFeedback"); fb.className = "feedback"; fb.innerHTML = "";
+    el("qCheckBtn").classList.remove("hidden");
+    el("qHintBtn").classList.remove("hidden");
+    el("qNextBtn").classList.add("hidden");
+
+    if(item.type === "multiple-choice" || item.type === "true-false"){
+      var opts = item.type === "true-false" ? ["Верно","Неверно"] : item._options;
+      if(item.type === "true-false") item._correctIdx = item.correctAnswer ? 0 : 1;
+      opts.forEach(function(text, i){
+        var lab = document.createElement("label"); lab.className = "opt"; lab.dataset.idx = i;
+        var inp = document.createElement("input"); inp.type = "radio"; inp.name = "qans"; inp.value = i;
+        lab.appendChild(inp);
+        var sp = document.createElement("span"); sp.textContent = text; lab.appendChild(sp);
+        box.appendChild(lab);
+      });
+    } else if(item.type === "multi-select"){
+      var intro = document.createElement("p"); intro.className = "note"; intro.textContent = "Отметьте все верные утверждения.";
+      box.appendChild(intro);
+      item._options.forEach(function(text, i){
+        var lab = document.createElement("label"); lab.className = "opt"; lab.dataset.idx = i;
+        var inp = document.createElement("input"); inp.type = "checkbox"; inp.name = "qans"; inp.value = i;
+        lab.appendChild(inp);
+        var sp = document.createElement("span"); sp.textContent = text; lab.appendChild(sp);
+        box.appendChild(lab);
+      });
+    } else if(item.type === "numeric" || item.type === "fill-blank" || item.type === "short-answer"){
+      var wrap = document.createElement("div");
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.id = "qTextInput"; inp.className = "txt-in"; inp.autocomplete = "off";
+      inp.placeholder = item.type === "numeric" ? "Введите число, например 2,4" : "Введите ответ";
+      if(item.type === "numeric"){ inp.inputMode = "decimal"; }
+      wrap.appendChild(inp);
+      if(item.type === "numeric" && item.unit){
+        var u = document.createElement("span"); u.className = "unit-tag"; u.textContent = item.unit; wrap.appendChild(u);
+      }
+      box.appendChild(wrap);
+      inp.focus();
+    } else if(item.type === "matching"){
+      item.pairs.left.forEach(function(leftText, li){
+        var row = document.createElement("div"); row.className = "match-row"; row.dataset.row = li;
+        var left = document.createElement("div"); left.className = "left"; left.textContent = leftText;
+        var sel = document.createElement("select"); sel.className = "match-sel"; sel.setAttribute("aria-label", "Соответствие для: " + leftText);
+        var ph = document.createElement("option"); ph.value = ""; ph.textContent = "— выберите свойство —"; sel.appendChild(ph);
+        item._right.forEach(function(rightText, ri){
+          var o = document.createElement("option"); o.value = ri; o.textContent = rightText; sel.appendChild(o);
+        });
+        row.appendChild(left); row.appendChild(sel); box.appendChild(row);
+      });
+    }
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; });
+  }
+  function collectAnswer(item){
+    if(item.type === "multiple-choice" || item.type === "true-false"){
+      var sel = document.querySelector('input[name="qans"]:checked');
+      if(!sel) return null;
+      var idx = parseInt(sel.value, 10);
+      return { ok: idx === item._correctIdx, userText: (item.type==="true-false" ? ["Верно","Неверно"][idx] : item._options[idx]) };
+    }
+    if(item.type === "multi-select"){
+      var checked = Array.prototype.slice.call(document.querySelectorAll('input[name="qans"]:checked'))
+        .map(function(n){ return parseInt(n.value,10); }).sort(function(a,b){return a-b;});
+      if(!checked.length) return null;
+      var okMs = checked.length === item._correctIdxs.length && checked.every(function(v,i){ return v === item._correctIdxs[i]; });
+      return { ok: okMs, userText: checked.map(function(i){ return item._options[i]; }).join("; ") };
+    }
+    if(item.type === "numeric"){
+      var rawTxt = el("qTextInput").value.trim();
+      if(!rawTxt) return null;
+      var v = parseNumber(rawTxt);
+      var tol = Math.max(item.tolerance || 0.1, Math.abs(item.correctAnswer) * 0.01);
+      return { ok: isFinite(v) && Math.abs(v - item.correctAnswer) <= tol, userText: rawTxt };
+    }
+    if(item.type === "fill-blank" || item.type === "short-answer"){
+      var txt = el("qTextInput").value.trim();
+      if(!txt) return null;
+      var norm = normalizeText(txt);
+      var accepted = ((item.correctAnswer && item.correctAnswer.ru) || []).map(normalizeText);
+      return { ok: accepted.indexOf(norm) !== -1, userText: txt };
+    }
+    if(item.type === "matching"){
+      var sels = document.querySelectorAll(".match-sel");
+      var userTexts = [], okM = true, allFilled = true;
+      sels.forEach(function(sel, li){
+        if(sel.value === ""){ allFilled = false; userTexts.push("(не выбрано)"); okM = false; return; }
+        var ri = parseInt(sel.value, 10);
+        userTexts.push(item.pairs.left[li] + " — " + item._right[ri]);
+        if(ri !== item._correctRight[li]) okM = false;
+      });
+      if(!allFilled) return null;
+      return { ok: okM, userText: userTexts.join("; ") };
+    }
+    return null;
+  }
+  function markOptions(item, ans){
+    document.querySelectorAll("#qAnswers .opt").forEach(function(lab){
+      var inp = lab.querySelector("input");
+      if(inp) inp.disabled = true;
+      var idx = parseInt(lab.dataset.idx, 10);
+      var isCorr = (item.type === "multi-select") ? (item._correctIdxs.indexOf(idx) !== -1) : (idx === item._correctIdx);
+      var isSel = inp && inp.checked;
+      if(isCorr) lab.classList.add("is-correct");
+      else if(isSel) lab.classList.add("is-wrong");
+      else lab.classList.add("is-dim");
+    });
+    document.querySelectorAll(".match-sel").forEach(function(sel, li){
+      sel.disabled = true;
+      if(sel.value !== "" && parseInt(sel.value,10) === item._correctRight[li]) sel.classList.add("is-correct");
+      else if(sel.value !== "") sel.classList.add("is-wrong");
+    });
+    var ti = el("qTextInput"); if(ti) ti.disabled = true;
+  }
+  function checkAnswer(){
+    if(quiz.answered) return;
+    var item = quiz.current;
+    var ans = collectAnswer(item);
+    if(!ans){
+      var card = el("quizRun");
+      card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+      el("qFeedback").className = "feedback show bad";
+      el("qFeedback").innerHTML = '<span class="verdict">Сначала дайте ответ.</span><p>Выберите вариант, впишите ответ или заполните все строки сопоставления — потом нажимайте «Проверить».</p>';
+      return;
+    }
+    quiz.answered = true;
+    if(ans.ok) quiz.score++;
+    quiz.records.push({ item: item, ok: ans.ok, userText: ans.userText, correctText: item._correctText, hintUsed: quiz.hintUsed });
+    markOptions(item, ans);
+    el("qScore").textContent = "Верно: " + quiz.score;
+    var fb = el("qFeedback");
+    fb.className = "feedback show " + (ans.ok ? "ok" : "bad");
+    var html = '<span class="verdict">' + (ans.ok ? "✓ Верно!" : "✗ Не совсем верно") + '</span>';
+    if(!ans.ok) html += '<p>Правильный ответ: <span class="correct-ans">' + escapeHtml(item._correctText) + '</span></p>';
+    if(item.explanation) html += '<p>' + escapeHtml(item.explanation) + '</p>';
+    if(item.formula && item.type === "numeric") html += '<p><b>Формула:</b> ' + escapeHtml(item.formula) + '</p>';
+    fb.innerHTML = html;
+    el("qCheckBtn").classList.add("hidden");
+    el("qHintBtn").classList.add("hidden");
+    var next = el("qNextBtn");
+    next.textContent = (quiz.idx === quiz.items.length - 1) ? "Показать результат ✓" : "Далее →";
+    next.classList.remove("hidden");
+    next.focus();
+  }
+  function nextQuestion(){
+    if(quiz.idx >= quiz.items.length - 1){ showFinal(); return; }
+    quiz.idx++;
+    renderQuestion();
+  }
+  function showFinal(){
+    el("qBar").style.width = "100%";
+    showView("final");
+    var n = quiz.items.length, s = quiz.score;
+    el("finalScore").textContent = s + " / " + n;
+    var msg;
+    if(s >= 9) msg = "🏆 Отлично! Тема «последовательное и параллельное соединение» усвоена уверенно — вы без подсказок различаете схемы и считаете R, I и U.";
+    else if(s >= 7) msg = "👍 Хорошо! Осталось повторить места с ошибками в разборе ниже и пройти ещё один случайный вариант — он соберётся из всей базы.";
+    else if(s >= 5) msg = "📘 База есть: проверьте по таблице в уроке, что одинаково при последовательном соединении (ток), а что — при параллельном (напряжение), и попробуйте новый вариант.";
+    else msg = "🌱 Не сдавайтесь: вернитесь к схемам и примерам 1–4 выше, затем пройдите новый вариант. Для тренировки можно открыть оригинальный сайт «Физика-Квест».";
+    el("finalMsg").textContent = msg + " Ваш результат: " + fmt(s / n * 100) + "%.";
+    el("finalIds").textContent = "Состав варианта (id заданий из базы): " + quiz.items.map(function(it){ return it.id; }).join(", ");
+    var list = el("reviewList"); list.innerHTML = "";
+    quiz.records.forEach(function(rec, i){
+      var div = document.createElement("div");
+      div.className = "review-item " + (rec.ok ? "ok" : "bad");
+      var h = '<p class="rq">' + (i+1) + '. ' + (rec.ok ? "✓" : "✗") + ' ' + escapeHtml(rec.item.question) + '</p>';
+      h += '<p><b>Ваш ответ:</b> ' + escapeHtml(rec.userText || "—") + (rec.hintUsed ? ' <span class="note">(была подсказка)</span>' : '') + '</p>';
+      if(!rec.ok) h += '<p><b>Правильный ответ:</b> ' + escapeHtml(rec.correctText) + '</p>';
+      if(rec.item.explanation) h += '<p class="exp">' + escapeHtml(rec.item.explanation) + '</p>';
+      div.innerHTML = h;
+      list.appendChild(div);
+    });
+  }
+
+  el("startQuizBtn").addEventListener("click", function(){ startWith(sampleQuiz(QUIZ_SIZE)); });
+  el("newVariantBtn").addEventListener("click", function(){ startWith(sampleQuiz(QUIZ_SIZE)); });
+  el("retrySameBtn").addEventListener("click", function(){
+    var rawById = {}; POOL.forEach(function(q){ rawById[q.id] = q; });
+    var same = quiz.items.map(function(it){ return rawById[it.id]; }).filter(Boolean);
+    startWith(same.length ? same : sampleQuiz(QUIZ_SIZE));
+  });
+  el("qCheckBtn").addEventListener("click", checkAnswer);
+  el("qNextBtn").addEventListener("click", nextQuestion);
+  el("qHintBtn").addEventListener("click", function(){
+    quiz.hintUsed = true;
+    el("qHintBox").classList.remove("hidden");
+  });
+  document.addEventListener("keydown", function(e){
+    if(el("quizRun").classList.contains("hidden")) return;
+    if(e.key === "Enter" && !quiz.answered && quiz.current && quiz.current.type !== "matching"){ e.preventDefault(); checkAnswer(); }
+  });
+  if(!POOL.length){
+    el("quizLoadError").textContent = "⚠ База вопросов (questions.js) не загрузилась. Всё равно можно тренироваться на оригинальном сайте: " + ORIGINAL_URL;
+  }
+})();
+</script>
+</body>
+</html>
