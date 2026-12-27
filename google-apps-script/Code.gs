@@ -37,7 +37,9 @@ var HEADERS = [
   "Процент",
   "Подсказка (кол-во вопросов)",
   "Верно по номерам (1 — верно)",
-  "Вариант (id вопросов)"
+  "Вариант (id вопросов)",
+  "Уходы со страницы (вкладка/окно)",
+  "Попытки копирования/вставки"
 ];
 
 function getSheet_() {
@@ -55,6 +57,12 @@ function getSheet_() {
   if (sh.getLastRow() === 0) {
     sh.appendRow(HEADERS);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold");
+  } else if (sh.getLastColumn() < HEADERS.length) {
+    // Таблица создана старой версией скрипта: дописываем недостающие заголовки справа
+    var from = sh.getLastColumn() + 1;
+    sh.getRange(1, from, 1, HEADERS.length - from + 1)
+      .setValues([HEADERS.slice(from - 1)])
+      .setFontWeight("bold");
   }
   return sh;
 }
@@ -88,13 +96,16 @@ function doPost(e) {
     var variant = String(data.variant || "").slice(0, 300);
     var klass = String(data.klass || "").replace(/\s+/g, " ").trim().slice(0, 30);
     var hints = Math.max(0, Math.min(10, Math.round(Number(data.hints) || 0)));
+    // Проверка во время теста: старые версии сайта эти поля не присылают — тогда 0
+    var leaves = Math.max(0, Math.min(999, Math.round(Number(data.leaves) || 0)));
+    var clipboard = Math.max(0, Math.min(999, Math.round(Number(data.clipboard) || 0)));
 
     var lock = LockService.getScriptLock();
     lock.waitLock(15000);
     try {
       var sh = getSheet_();
       var row = sh.getLastRow() + 1;
-      sh.appendRow([name, score, new Date(), klass, percent, hints, pattern, variant]);
+      sh.appendRow([name, score, new Date(), klass, percent, hints, pattern, variant, leaves, clipboard]);
       // Дата — в читаемом виде; баллы — целым числом
       try {
         sh.getRange(row, 3).setNumberFormat("yyyy-mm-dd hh:mm");
@@ -140,7 +151,10 @@ function doGet(e) {
         percent: Number(r[4]) || 0,
         hints: Number(r[5]) || 0,
         pattern: String(r[6] || ""),
-        variant: String(r[7] || "")
+        variant: String(r[7] || ""),
+        // пусто — запись до появления проверки (в таблице покажем «—»)
+        leaves: (r[8] === "" || r[8] === null || r[8] === undefined) ? null : (Number(r[8]) || 0),
+        clipboard: (r[9] === "" || r[9] === null || r[9] === undefined) ? null : (Number(r[9]) || 0)
       });
     }
     var payload = { ok: true, rows: rows };
