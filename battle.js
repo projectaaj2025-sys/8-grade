@@ -136,7 +136,9 @@ function initMenu(){
 /* =====================================================================
    БОЕВАЯ МЕХАНИКА
    ===================================================================== */
-var CITY_HEAL = 5, MAX_ASTEROIDS = 5, HINT_LIMIT_UI = 1;
+var CITY_HEAL = 5, MAX_ASTEROIDS = 8, HINT_LIMIT_UI = 1;
+/* интервал между обычными астероидами, мс (в оригинале 3800–5600) */
+var AST_GAP_MIN = 2600, AST_GAP_MAX = 4000;
 var B = {
   running:false, paused:false, modalOpen:false, finished:false,
   canvas:null, ctx:null, W:0, H:0, raf:0, lastTs:0,
@@ -146,8 +148,15 @@ var B = {
   elapsed:0, nextAstroidAt:0, nextOrbAt:0, breakTimer:0, notifyAt:0,
   target:null, shieldFx:0, shock:0, shakeT:0,
   destroyed:0, cityHits:0, orbsCollected:0,
-  quizHome:null, battleOpen:false
+  quizHome:null, battleOpen:false,
+  storyOpen:false, pendingItem:null
 };
+/* пока открыт сюжетный брифинг, поле стоит (как при паузе и окне задания) */
+function frozen(){ return B.paused || B.modalOpen || B.finished || B.storyOpen; }
+function showBriefing(on){
+  B.storyOpen = !!on;
+  var m = $("mission-briefing"); if(m) m.classList.toggle("active", !!on);
+}
 window.PQ_BATTLE = B;
 
 function fmtTime(ms){
@@ -369,7 +378,7 @@ function throttledNotify(text,type){
 
 function update(dt){
   var f = Math.min(2.5, dt*60);
-  if(!B.paused && !B.modalOpen && !B.finished){
+  if(!frozen()){
     B.elapsed += dt*1000;
     var p = B.ship;
     var ax = 0, ay = 0;
@@ -389,7 +398,7 @@ function update(dt){
     var now = performance.now();
     if(now >= B.nextAstroidAt && B.asteroids.filter(function(a){return !a.target;}).length < MAX_ASTEROIDS){
       spawnAsteroid(false);
-      B.nextAstroidAt = now + rand(3800, 5600);
+      B.nextAstroidAt = now + rand(AST_GAP_MIN, AST_GAP_MAX);
     }
     if(now >= B.nextOrbAt){ spawnOrb(); B.nextOrbAt = now + rand(5000, 8000); }
     for(var i=B.orbs.length-1;i>=0;i--){
@@ -405,7 +414,7 @@ function update(dt){
   }
   for(var j=B.asteroids.length-1;j>=0;j--){
     var a = B.asteroids[j];
-    if(!B.paused && !B.modalOpen && !B.finished){
+    if(!frozen()){
       a.x += a.vx*f;
       var spd = a.diving ? Math.max(a.vy*3.2, (groundY()-a.y)/70) : a.vy;
       a.y += spd*f; a.rot += a.vr*f;
@@ -424,7 +433,7 @@ function update(dt){
       }
       continue;
     }
-    if(!B.modalOpen && !B.paused && !B.finished && B.ship){
+    if(!frozen() && B.ship){
       var p2 = B.ship;
       if(Math.hypot(a.x-p2.x,a.y-p2.y) < a.r + p2.size*.75){
         B.asteroids.splice(j,1);
@@ -484,11 +493,22 @@ function setPause(on){
   var ov = $("pause-overlay"); if(ov) ov.classList.toggle("active", B.paused);
   B.lastTs = 0;
 }
-function togglePause(){ if(B.running && !B.finished) setPause(!B.paused); }
+function togglePause(){ if(B.running && !B.finished && !B.storyOpen) setPause(!B.paused); }
 
 function showTaskModal(on){
   B.modalOpen = !!on;
   var m = $("task-modal"); if(m) m.classList.toggle("active", !!on);
+}
+
+/* вопрос: выводим на поле астероид-цель и открываем окно задания */
+function openTask(item){
+  if(B.target && B.target.handled){ B.target.diving = true; }
+  else if(B.target){
+    var old = B.target;
+    B.asteroids = B.asteroids.filter(function(x){ return x !== old; });
+  }
+  B.target = spawnAsteroid(true);
+  showTaskModal(true);
 }
 
 /* ---------- дом: перенос quizRun в окно задания ---------- */
@@ -515,6 +535,7 @@ function stopBattle(){
   B.keys = {}; B.usePointer = false; B.pointer = null;
 }
 function closeBattleSurfaces(){
+  showBriefing(false); B.pendingItem = null;
   var bs = $("battle-screen"); if(bs) bs.classList.remove("active");
   var vs = $("victory-screen"); if(vs) vs.classList.remove("active");
   var po = $("pause-overlay"); if(po) po.classList.remove("active");
@@ -539,6 +560,7 @@ window.PQBattle = {
     B.elapsed = 0; B.asteroids = []; B.orbs = []; B.particles = []; B.beams = [];
     B.target = null; B.shieldFx = 0; B.shock = 0;
     B.destroyed = 0; B.cityHits = 0; B.orbsCollected = 0; B.notifyAt = 0;
+    B.pendingItem = null; B.paused = false;
     B.nextAstroidAt = performance.now() + 4200;
     B.nextOrbAt = performance.now() + 2500;
     B.canvas = $("battle-canvas");
@@ -553,25 +575,23 @@ window.PQBattle = {
     resize();
     makeStars();
     B.ship = { x: B.W/2, y: Math.max(120, B.H-170), vx:0, vy:0, size:22, moving:false, style: window.PQShips ? PQShips.chosenId() : "classic" };
-    for(var i=0;i<3;i++){
+    for(var i=0;i<5;i++){
       var a = spawnAsteroid(false);
-      if(a) a.y = -40 - i*90;
+      if(a) a.y = -40 - i*80;
     }
     spawnOrb();
     updateHUD();
     B.running = true; B.battleOpen = true; B.lastTs = 0;
+    /* сначала предыстория; первый вопрос откроется после нажатия «Начать миссию» */
+    showBriefing(true);
+    var po0 = $("pause-overlay"); if(po0) po0.classList.remove("active");
     if(B.raf) cancelAnimationFrame(B.raf);
     B.raf = requestAnimationFrame(loop);
   },
   onQuestion: function(item){
     if(!B.running) return;
-    if(B.target && B.target.handled){ B.target.diving = true; }
-    else if(B.target){
-      var old = B.target;
-      B.asteroids = B.asteroids.filter(function(x){ return x !== old; });
-    }
-    B.target = spawnAsteroid(true);
-    showTaskModal(true);
+    if(B.storyOpen){ B.pendingItem = item; return; }
+    openTask(item);
   },
   onAnswer: function(item, ok){
     if(!B.running || !B.target) { if(ok){ B.score += 50 + ((item&&item.difficulty)||1)*30; B.cityHP = Math.min(B.cityMax, B.cityHP+CITY_HEAL); B.shield = Math.min(100,B.shield+30); updateHUD(); } return; }
@@ -652,6 +672,16 @@ window.PQ_BATTLE_STATE = B;
 
 /* ---------- инициализация боя ---------- */
 function initBattle(){
+  var briefBtn = $("btn-briefing-start");
+  if(briefBtn) briefBtn.addEventListener("click", function(){
+    if(!B.storyOpen) return;
+    showBriefing(false);
+    setPause(false);
+    var now = performance.now();
+    B.nextAstroidAt = now + 1200; B.nextOrbAt = now + 2500; B.lastTs = 0;
+    var it = B.pendingItem; B.pendingItem = null;
+    if(it) openTask(it);
+  });
   var pauseBtn = $("btnBattlePause");
   if(pauseBtn) pauseBtn.addEventListener("click", function(){ togglePause(); });
   var resumeBtn = $("btn-resume");
@@ -673,7 +703,7 @@ function initBattle(){
   var canvas = $("battle-canvas");
   if(canvas){
     canvas.addEventListener("pointerdown", function(e){
-      if(B.modalOpen || B.paused) return;
+      if(B.modalOpen || B.paused || B.storyOpen) return;
       B.usePointer = true;
       var r = canvas.getBoundingClientRect();
       B.pointer = { x: e.clientX - r.left, y: e.clientY - r.top };

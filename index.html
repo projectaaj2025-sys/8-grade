@@ -314,6 +314,15 @@
   .pause-overlay.active{display:flex}
   .pause-title{font-size:44px;font-weight:900;color:#fff;letter-spacing:3px;text-shadow:0 0 26px rgba(0,217,255,.65)}
   .pause-sub{color:#9fb4d8;font-size:14px}
+  /* сюжетный брифинг перед миссией: поле видно за затемнением, верхняя панель (пауза/выход) доступна */
+  .mission-briefing{position:absolute;top:60px;left:0;width:100%;height:calc(100% - 60px);background:rgba(5,8,24,.84);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;z-index:50;backdrop-filter:blur(3px);overflow:auto}
+  .mission-briefing.active{display:flex}
+  .mb-box{max-width:540px;width:100%;background:linear-gradient(160deg,#0f1f4d,#0a1233);border:1.5px solid rgba(0,217,255,.45);border-radius:14px;padding:22px 24px;color:#e6f6ff;box-shadow:0 0 36px rgba(0,184,212,.25);text-align:left;font-size:15px;line-height:1.55}
+  .mb-kicker{color:#00d9ff;font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+  .mb-title{margin:0 0 12px;font-size:24px;font-weight:900;color:#fff;text-shadow:0 0 18px rgba(0,217,255,.45)}
+  .mb-box p{margin:0 0 12px;color:#cfe3f7}
+  .mb-goal{padding:10px 12px;border-radius:9px;background:rgba(0,184,212,.12);border:1px solid rgba(0,217,255,.3)}
+  .mb-box .btn{width:100%;margin-top:6px;font-size:17px;padding:12px 16px}
   .pause-keys .key{background:var(--bg-card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;color:var(--primary);font-weight:800;font-size:16px}
   .controls-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(10,14,39,.8);border:1px solid var(--line);padding:8px 16px;border-radius:6px;font-size:12px;color:#9fb4d8;pointer-events:none;z-index:6;white-space:nowrap}
   .controls-hint .key{background:var(--bg-card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--primary);font-weight:800}
@@ -941,6 +950,16 @@
     <div class="pause-sub">Нажмите P или кнопку ⏸, чтобы продолжить</div>
     <div class="pause-keys"><span class="key">P</span></div>
     <button class="btn btn-primary" id="btn-resume" type="button">▶ Продолжить</button>
+  </div>
+  <div class="mission-briefing" id="mission-briefing" role="dialog" aria-labelledby="mb-title">
+    <div class="mb-box">
+      <div class="mb-kicker">Миссия §26 · Соединение проводников</div>
+      <h2 class="mb-title" id="mb-title">Акт I. Искра в термоядре</h2>
+      <p>Над соляной пустыней вокруг Эквилибриума начинается метеорный шторм. Купол гаснет, а тепловое сердце города переходит в аварийный режим.</p>
+      <p>Инженер Лада дежурит в тепловой башне. Щит ещё можно поднять: каждый верный ответ о соединении проводников запускает энергию в купол и разбивает астероид, летящий к городу.</p>
+      <p class="mb-goal"><b>Цель:</b> ответить на 10 заданий о последовательном и параллельном соединении. Ошибка — и астероид полетит к городу.</p>
+      <button class="btn btn-primary" id="btn-briefing-start" type="button">🚀 Начать миссию</button>
+    </div>
   </div>
   <div class="controls-hint">
     <span class="key">W A S D</span> / <span class="key">↑ ↓ ← →</span> — движение
