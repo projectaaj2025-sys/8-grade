@@ -210,6 +210,16 @@
   h1 .s{color:#e65100;text-shadow:0 0 14px rgba(255,138,0,.35)}
   h1 .p{color:#00897b;text-shadow:0 0 14px rgba(0,184,150,.35)}
   .ship-wrap{flex:0 0 210px;text-align:center;position:relative}
+  .ship-svg svg{width:100%;height:auto;display:block}
+  .rocket-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:8px}
+  .rocket-option{position:relative;border:2px solid var(--line);border-radius:12px;padding:10px 8px 8px;text-align:center;cursor:pointer;background:#fff;font:inherit;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+  .rocket-option:hover{border-color:#93c5fd}
+  .rocket-option:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+  .rocket-option.selected{border-color:var(--blue);background:#eff6ff;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+  .rocket-option.selected::after{content:"✓";position:absolute;top:5px;right:8px;color:var(--ok);font-weight:900}
+  .rocket-option svg{width:56px;height:auto;display:block;margin:0 auto 4px}
+  .rocket-name{font-weight:700;font-size:13px;line-height:1.2}
+  @media (max-width:560px){.rocket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .ship-svg{width:200px;max-width:100%;height:auto;filter:drop-shadow(0 10px 22px rgba(21,101,192,.35));animation:shipFloat 3.6s ease-in-out infinite}
   @keyframes shipFloat{0%,100%{transform:translateY(0) rotate(6deg)}50%{transform:translateY(-14px) rotate(9deg)}}
   .ship-svg .flame{animation:flameFlicker .5s ease-in-out infinite alternate;transform-origin:50% 68%}
@@ -449,34 +459,7 @@
     <div class="ohm">🧭 <b>Сначала вспомним закон Ома для участка цепи:</b> &nbsp;<b>I = U / R</b>, &nbsp;U = I·R, &nbsp;R = U / I.
       Всё остальное в этом уроке — только способы сложить токи, напряжения и сопротивления.</div>
     </div>
-    <div class="ship-wrap" aria-hidden="true"><svg class="ship-svg" viewBox="0 0 220 250" role="img" aria-label="Космический корабль Физика-Квеста">
-        <defs>
-          <linearGradient id="rqBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e3f2fd"/><stop offset="1" stop-color="#90caf9"/>
-          </linearGradient>
-          <linearGradient id="rqNose" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#1565c0"/>
-          </linearGradient>
-          <linearGradient id="rqFlame" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffd54f"/><stop offset=".55" stop-color="#ff8a00"/><stop offset="1" stop-color="#ff4081"/>
-          </linearGradient>
-          <radialGradient id="rqWin" cx=".35" cy=".3" r=".9">
-            <stop offset="0" stop-color="#b3e5fc"/><stop offset=".6" stop-color="#29b6f6"/><stop offset="1" stop-color="#0277bd"/>
-          </radialGradient>
-        </defs>
-        <circle cx="28" cy="42" r="4" fill="#00b8d4"/><circle cx="192" cy="30" r="3" fill="#ff8a00"/>
-        <circle cx="204" cy="96" r="4.5" fill="#d81b60"/><circle cx="16" cy="120" r="3" fill="#1565c0"/>
-        <circle cx="184" cy="170" r="3" fill="#00b8d4"/><circle cx="34" cy="196" r="4" fill="#ff8a00"/>
-        <g class="flame"><path d="M95 178 Q110 232 125 178 Q110 196 95 178Z" fill="url(#rqFlame)"/></g>
-        <path d="M72 150 Q44 176 46 196 L78 184 Q74 166 72 150Z" fill="#d81b60"/>
-        <path d="M148 150 Q176 176 174 196 L142 184 Q146 166 148 150Z" fill="#d81b60"/>
-        <path d="M110 14 Q146 62 148 128 Q149 162 138 184 L82 184 Q71 162 72 128 Q74 62 110 14Z" fill="url(#rqBody)" stroke="#008ba3" stroke-width="3"/>
-        <path d="M110 14 Q132 44 140 78 L80 78 Q88 44 110 14Z" fill="url(#rqNose)"/>
-        <circle cx="110" cy="108" r="19" fill="url(#rqWin)" stroke="#008ba3" stroke-width="3"/>
-        <circle cx="103" cy="100" r="6" fill="#ffffff" opacity=".85"/>
-        <rect x="88" y="150" width="44" height="9" rx="4" fill="#ff8a00"/>
-        <circle cx="96" cy="140" r="4" fill="#00c853"/><circle cx="110" cy="140" r="4" fill="#ffb300"/><circle cx="124" cy="140" r="4" fill="#d81b60"/>
-      </svg>
+    <div class="ship-wrap" aria-hidden="true"><div class="ship-svg" id="heroShip" role="img" aria-label="Ваш корабль"></div>
       <div class="ship-cap">⚡ Щит на месте — вперёд, к соединениям!</div>
     </div>
    </div>
@@ -771,7 +754,10 @@
         </div>
         <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказка — всего <b>1 на весь вариант</b> (балл не снижает),
           формула к заданию открывается только по кнопке «Подсказка», после ответа сразу показывается объяснение. В конце — разбор всех ошибок и ссылка на оригинальный сайт для тренировки.</p>
-        <label class="field-label" for="studentName" style="margin-top:18px">Фамилия и имя ученика <span class="req">*</span></label>
+        <div class="field-label" style="margin-top:18px">🚀 Выберите свой корабль</div>
+        <div class="rocket-grid" id="shipGrid" role="radiogroup" aria-label="Выбор корабля"></div>
+        <p class="field-hint">Выбор сохранится на этом устройстве и будет виден в бою. Можно сменить в любой момент.</p>
+        <label class="field-label" for="studentName">Фамилия и имя ученика <span class="req">*</span></label>
         <input type="text" id="studentName" class="txt-in" placeholder="Например: Иванов Иван" autocomplete="name" maxlength="80">
         <label class="field-label" for="studentClass">Класс <span class="note">(необязательно)</span></label>
         <input type="text" id="studentClass" class="txt-in" placeholder="Например: 8 «А»" maxlength="30" style="max-width:320px">
@@ -893,12 +879,10 @@
               <th>Класс</th>
               <th>Подсказки</th>
               <th>Верно по номерам</th>
-              <th title="Сколько раз ученик переключал вкладку или сворачивал окно во время теста">Уходы со страницы</th>
-              <th title="Сколько раз ученик пытался вставить, вырезать или скопировать текст во время теста">Копир./вставка</th>
             </tr>
           </thead>
           <tbody id="teacherRows">
-            <tr><td colspan="10" class="teacher-empty">Пока пусто: пройдите тест выше (указав фамилию) — результат появится здесь и в Google-таблице.</td></tr>
+            <tr><td colspan="8" class="teacher-empty">Пока пусто: пройдите тест выше (указав фамилию) — результат появится здесь и в Google-таблице.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1522,10 +1506,7 @@
       name: String(r.name || ""), klass: String(r.klass || ""), score: score, total: total,
       percent: (r.percent !== undefined && r.percent !== null && r.percent !== "") ? Number(r.percent) : Math.round(score/Math.max(1,total)*100),
       date: String(r.date || r.submittedAt || ""), hints: Number(r.hints) || 0,
-      pattern: String(r.pattern || ""), variant: String(r.variant || ""),
-      /* null — старые записи без проверки: в таблице покажем «—», а не 0 */
-      leaves: (r.leaves === undefined || r.leaves === null || r.leaves === "") ? null : (Number(r.leaves) || 0),
-      clipboard: (r.clipboard === undefined || r.clipboard === null || r.clipboard === "") ? null : (Number(r.clipboard) || 0)
+      pattern: String(r.pattern || ""), variant: String(r.variant || "")
     };
   }
   var teacherRowsData = [];
@@ -1537,7 +1518,7 @@
       if(!teacherRowsData.length){
         var tr0 = document.createElement("tr");
         var td0 = document.createElement("td");
-        td0.colSpan = 10; td0.className = "teacher-empty";
+        td0.colSpan = 8; td0.className = "teacher-empty";
         td0.textContent = "Пока пусто: пройдите тест выше (указав фамилию) — результат появится здесь и в Google-таблице.";
         tr0.appendChild(td0); tbody.appendChild(tr0);
       } else {
@@ -1558,8 +1539,6 @@
           tr.appendChild(cell(r.klass));
           tr.appendChild(cell(String(r.hints)));
           tr.appendChild(cell(r.pattern));
-          tr.appendChild(cell(r.leaves === null ? "—" : String(r.leaves)));
-          tr.appendChild(cell(r.clipboard === null ? "—" : String(r.clipboard)));
           tbody.appendChild(tr);
         });
       }
@@ -1869,6 +1848,7 @@
   }
 })();
 </script>
+  <script src="ships.js"></script>
   <script src="battle.js"></script>
 </body>
 </html>

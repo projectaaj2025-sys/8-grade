@@ -259,64 +259,10 @@ function drawCity(ctx){
   ctx.fillStyle = dome; ctx.fillRect(0, gy, B.W, 2);
 }
 
+/* Корабль — дизайн и силуэт из оригинала (ships.js), выбирает ученик */
 function drawShip(ctx){
-  var p = B.ship; if(!p) return;
-  var moving = p.moving;
-  if(B.shieldFx > 0){
-    ctx.save();
-    ctx.globalAlpha = Math.min(.85, B.shieldFx);
-    ctx.strokeStyle = "#00d9ff"; ctx.lineWidth = 2;
-    try{ ctx.shadowColor = "#00d9ff"; ctx.shadowBlur = 18; }catch(e){}
-    ctx.beginPath(); ctx.arc(p.x,p.y,42,0,6.283); ctx.stroke();
-    ctx.globalAlpha *= .35;
-    for(var i=0;i<6;i++){
-      var a1 = (i/6)*6.283, a2 = ((i+1)/6)*6.283;
-      ctx.beginPath();
-      ctx.moveTo(p.x+Math.cos(a1)*42, p.y+Math.sin(a1)*42);
-      ctx.lineTo(p.x+Math.cos(a2)*42, p.y+Math.sin(a2)*42);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-  ctx.save();
-  ctx.translate(p.x,p.y);
-  ctx.rotate(clamp(p.vx*0.012,-0.3,0.3));
-  var s = p.size;
-  if(moving){
-    var fl = 15 + Math.random()*9;
-    var fg = ctx.createLinearGradient(0,s*0.5,0,s*0.5+fl+14);
-    fg.addColorStop(0,"#ffd54f"); fg.addColorStop(.55,"#ff8a00"); fg.addColorStop(1,"#ff4081");
-    ctx.fillStyle = fg;
-    try{ ctx.shadowColor = "#ff8a00"; ctx.shadowBlur = 15; }catch(e){}
-    ctx.beginPath(); ctx.moveTo(-8,s*0.5); ctx.lineTo(0,s*0.5+fl); ctx.lineTo(8,s*0.5); ctx.closePath(); ctx.fill();
-    try{ ctx.shadowBlur = 0; }catch(e){}
-  }
-  var body = ctx.createLinearGradient(-s*.6,-s,s*.6,s*.8);
-  body.addColorStop(0,"#ffffff"); body.addColorStop(.55,"#e3f2fd"); body.addColorStop(1,"#90caf9");
-  ctx.fillStyle = "#d81b60";
-  ctx.beginPath(); ctx.moveTo(-s*.45,s*.15); ctx.lineTo(-s*.95,s*.75); ctx.lineTo(-s*.3,s*.55); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(s*.45,s*.15); ctx.lineTo(s*.95,s*.75); ctx.lineTo(s*.3,s*.55); ctx.closePath(); ctx.fill();
-  try{ ctx.shadowColor = "#00b8d4"; ctx.shadowBlur = 14; }catch(e){}
-  ctx.fillStyle = body;
-  ctx.beginPath();
-  ctx.moveTo(0,-s*1.2);
-  ctx.quadraticCurveTo(s*.62,-s*.4,s*.55,s*.5);
-  ctx.lineTo(-s*.55,s*.5);
-  ctx.quadraticCurveTo(-s*.62,-s*.4,0,-s*1.2);
-  ctx.closePath(); ctx.fill();
-  try{ ctx.shadowBlur = 0; }catch(e){}
-  var nose = ctx.createLinearGradient(0,-s*1.2,0,-s*.45);
-  nose.addColorStop(0,"#00e5ff"); nose.addColorStop(1,"#1565c0");
-  ctx.fillStyle = nose;
-  ctx.beginPath(); ctx.moveTo(0,-s*1.2); ctx.quadraticCurveTo(s*.4,-s*.72,s*.48,-s*.45);
-  ctx.lineTo(-s*.48,-s*.45); ctx.quadraticCurveTo(-s*.4,-s*.72,0,-s*1.2); ctx.closePath(); ctx.fill();
-  ctx.beginPath(); ctx.arc(0,-s*.08,s*.3,0,6.283);
-  var win = ctx.createRadialGradient(-s*.1,-s*.2,.5,0,-s*.08,s*.32);
-  win.addColorStop(0,"#b3e5fc"); win.addColorStop(.6,"#29b6f6"); win.addColorStop(1,"#0277bd");
-  ctx.fillStyle = win; ctx.fill();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = "#008ba3"; ctx.stroke();
-  ctx.fillStyle = "#ff8a00"; ctx.fillRect(-s*.35,s*.28,s*.7,s*.14);
-  ctx.restore();
+  var p = B.ship; if(!p || !window.PQShips) return;
+  PQShips.drawShip(ctx, { x:p.x, y:p.y, size:p.size, shieldActive: B.shieldFx > 0, shieldRadius: 42 }, p.moving, p.style);
 }
 
 function drawAsteroid(ctx,a){
@@ -602,7 +548,7 @@ window.PQBattle = {
     var cont = $("pqBtnContinue"); if(cont) cont.style.display = "";
     resize();
     makeStars();
-    B.ship = { x: B.W/2, y: Math.max(120, B.H-170), vx:0, vy:0, size:26, moving:false };
+    B.ship = { x: B.W/2, y: Math.max(120, B.H-170), vx:0, vy:0, size:22, moving:false, style: window.PQShips ? PQShips.chosenId() : "classic" };
     for(var i=0;i<3;i++){
       var a = spawnAsteroid(false);
       if(a) a.y = -40 - i*90;
