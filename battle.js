@@ -459,7 +459,9 @@ function loop(ts){
 
 /* ---------- ввод ---------- */
 function setKey(k,down){
-  var map = {KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right"};
+  /* клавиатура (e.code) и кнопки на экране (data-mobile-key в нижнем регистре) */
+  var map = {KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",
+             arrowup:"up",arrowdown:"down",arrowleft:"left",arrowright:"right"};
   var dir = map[k]; if(dir) B.keys[dir] = down;
 }
 document.addEventListener("keydown", function(e){
@@ -469,6 +471,8 @@ document.addEventListener("keydown", function(e){
   if(!B.modalOpen && ["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].indexOf(e.code) >= 0) e.preventDefault();
 });
 document.addEventListener("keyup", function(e){ setKey(e.code, false); });
+/* при уходе фокуса (переключили вкладку, Alt+Tab) отпускаем клавиши, чтобы корабль не уехал сам */
+window.addEventListener("blur", function(){ B.keys = {}; });
 document.addEventListener("visibilitychange", function(){
   if(document.hidden && B.running && !B.paused && !B.modalOpen) setPause(true);
 });

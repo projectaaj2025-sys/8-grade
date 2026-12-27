@@ -317,9 +317,9 @@
   .pause-keys .key{background:var(--bg-card);border:1px solid var(--line);border-radius:6px;padding:6px 14px;color:var(--primary);font-weight:800;font-size:16px}
   .controls-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(10,14,39,.8);border:1px solid var(--line);padding:8px 16px;border-radius:6px;font-size:12px;color:#9fb4d8;pointer-events:none;z-index:6;white-space:nowrap}
   .controls-hint .key{background:var(--bg-card);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--primary);font-weight:800}
-  .mobile-controls{display:none}
+  /* кнопки на экране видны всегда: ими можно управлять и пальцем, и мышью */
+  .mobile-controls{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:6px;position:absolute;left:14px;bottom:13px;z-index:7;touch-action:none;user-select:none;-webkit-user-select:none}
   @media (pointer:coarse), (max-width:900px){
-    .mobile-controls{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:6px;position:absolute;left:14px;bottom:13px;z-index:7;touch-action:none}
     .controls-hint{display:none}
   }
   .mobile-control-btn{border:1px solid rgba(0,217,255,.65);color:#dffaff;background:rgba(7,20,55,.76);box-shadow:0 0 13px rgba(0,217,255,.22),inset 0 0 12px rgba(0,217,255,.08);border-radius:13px;font-size:22px;font-weight:900;line-height:1;min-width:48px;min-height:48px;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer}
