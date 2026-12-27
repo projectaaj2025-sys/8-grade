@@ -143,6 +143,23 @@
   .review-item .exp{color:var(--muted)}
   .hidden{display:none !important}
   .note{font-size:.92rem;color:var(--muted)}
+  /* ---------- QR-код ---------- */
+  .qr-flex{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+  #qrCanvas{width:232px;height:232px;max-width:100%;height:auto;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px}
+  .qr-side{flex:1;min-width:260px}
+  .field-label{display:block;font-weight:800;margin:14px 0 6px}
+  .field-label .req{color:var(--bad)}
+  .field-hint{font-size:.88rem;color:var(--muted);margin:5px 0 0}
+  .delivery{margin-top:14px;border-radius:12px;padding:12px 16px;font-weight:650;display:none}
+  .delivery.show{display:block}
+  .delivery.ok{background:var(--ok-bg);border:1px solid #86efac;color:#14532d}
+  .delivery.warn{background:#fffbeb;border:1px solid #fde68a;color:#713f12}
+  .delivery.bad{background:var(--bad-bg);border:1px solid #fca5a5;color:#7f1d1d}
+  .student-line{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+  /* ---------- таблица учителя ---------- */
+  .teacher-table{font-size:.97rem}
+  .teacher-table td.score-cell{font-weight:900;text-align:center;font-size:1.08rem;color:var(--blue-dark);white-space:nowrap}
+  .teacher-empty{color:var(--muted);text-align:center;padding:20px 10px}
   footer{margin:44px 0 0;border-top:1px solid var(--line);background:#fff}
   .foot-in{padding:24px 0 34px;font-size:.95rem;color:var(--muted)}
   .foot-in a{font-weight:700}
@@ -160,6 +177,8 @@
       <a href="#examples">Примеры</a>
       <a href="#lab">Мини-лаборатория</a>
       <a href="#quiz">Формативное оценивание</a>
+      <a href="#qr">📱 QR-код</a>
+      <a href="#teacher" id="teacherNavLink">📊 Учителю</a>
     </nav>
     <a class="btn btn-original btn-small" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">Оригинальный сайт ↗</a>
   </div>
@@ -182,10 +201,37 @@
       <span class="chip">🎯 Цель: различать соединения и считать <b>R</b>, <b>I</b>, <b>U</b></span>
       <span class="chip">⏱ Вопросы: <b>10 случайных из 26</b></span>
       <span class="chip">🔁 Новый вариант — по кнопке ниже</span>
+      <a class="chip" style="text-decoration:none;color:var(--blue-dark)" href="#qr">📱 Вход по QR-коду — для класса</a>
+      <a class="chip" style="text-decoration:none;color:var(--blue-dark)" href="#teacher" id="teacherHeroLink">📊 Результаты учителю в таблицу</a>
     </div>
     <div class="ohm">🧭 <b>Сначала вспомним закон Ома для участка цепи:</b> &nbsp;<b>I = U / R</b>, &nbsp;U = I·R, &nbsp;R = U / I.
       Всё остальное в этом уроке — только способы сложить токи, напряжения и сопротивления.</div>
   </div>
+
+  <!-- ================= QR-КОД ================= -->
+  <section id="qr">
+    <h2><span class="num" style="font-size:.8rem">QR</span>Вход по QR-коду</h2>
+    <p class="sub">Учитель показывает этот код на экране или распечатывает: ученик наводит камеру телефона —
+      урок откроется сразу на его устройстве. Дальше ученик указывает фамилию и имя и проходит 10 вопросов,
+      а результат уходит учителю в таблицу.</p>
+    <div class="card">
+      <div class="qr-flex">
+        <canvas id="qrCanvas" width="360" height="360" role="img" aria-label="QR-код ссылки на урок"></canvas>
+        <div class="qr-side">
+          <label class="field-label" for="qrUrl" style="margin-top:0">Ссылка, зашифрованная в QR-коде</label>
+          <input type="text" id="qrUrl" class="txt-in" autocomplete="off" spellcheck="false">
+          <p class="field-hint">По умолчанию QR ведёт на адрес этой страницы. Если страница открыта локально
+            (файл или localhost), подставится адрес GitHub Pages — его можно исправить вручную на тот адрес, где сайт реально доступен классу.</p>
+          <div class="quiz-actions" style="margin-top:14px">
+            <button type="button" class="btn btn-primary btn-small" id="qrRefreshBtn">↻ Обновить QR</button>
+            <button type="button" class="btn btn-ghost btn-small" id="qrDownloadBtn">⬇ Скачать QR (PNG)</button>
+          </div>
+          <p class="note" id="qrError" style="color:var(--bad);font-weight:700"></p>
+          <p class="note">💡 Печать: скачанный PNG удобно вставить в раздаточный лист или показать с проектора.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= ТЕОРИЯ ================= -->
   <section id="theory">
@@ -451,6 +497,13 @@
         </div>
         <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказка балл не снижает,
           после ответа сразу показывается объяснение. В конце — разбор всех ошибок и ссылка на оригинальный сайт для тренировки.</p>
+        <label class="field-label" for="studentName" style="margin-top:18px">Фамилия и имя ученика <span class="req">*</span></label>
+        <input type="text" id="studentName" class="txt-in" placeholder="Например: Иванов Иван" autocomplete="name" maxlength="80">
+        <label class="field-label" for="studentClass">Класс <span class="note">(необязательно)</span></label>
+        <input type="text" id="studentClass" class="txt-in" placeholder="Например: 8 «А»" maxlength="30" style="max-width:320px">
+        <p class="field-hint">📋 Результат будет отправлен учителю в таблицу сразу после прохождения:
+          <b>фамилия, имя — и сколько баллов из 10</b>. Без фамилии начать тест нельзя.</p>
+        <p class="note" id="nameError" style="color:var(--bad);font-weight:700"></p>
         <div class="quiz-actions">
           <button type="button" class="btn btn-primary" id="startQuizBtn">✍ Начать: случайно 10 вопросов из всей базы</button>
           <a class="btn btn-original" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">Тренироваться на оригинальном сайте ↗</a>
@@ -465,6 +518,7 @@
           <span class="score" id="qScore">Верно: 0</span>
         </div>
         <div class="q-progress" aria-hidden="true"><div id="qBar"></div></div>
+        <div class="student-line" id="quizStudentLine"></div>
         <div class="quiz-meta" id="qMeta"></div>
         <p class="q-text" id="qText"></p>
         <div id="qAnswers"></div>
@@ -483,14 +537,57 @@
         <div class="final-score" id="finalScore">0 / 10</div>
         <p class="final-msg" id="finalMsg"></p>
         <p class="note" id="finalIds"></p>
+        <div class="delivery" id="deliveryStatus" aria-live="polite"></div>
         <div class="quiz-actions">
           <button type="button" class="btn btn-primary" id="newVariantBtn">🔁 Новый вариант: ещё 10 случайных из базы</button>
           <button type="button" class="btn btn-ghost" id="retrySameBtn">↺ Пройти эти же 10 ещё раз</button>
+          <button type="button" class="btn btn-ghost" id="editStudentBtn">✏ Изменить фамилию / класс</button>
           <a class="btn btn-original" href="https://projectaaj2025-sys.github.io/physics-quest/play.html?grade=8" target="_blank" rel="noopener">🌐 Оригинальный сайт «Физика-Квест» (8 класс) ↗</a>
         </div>
         <h3 style="margin:22px 0 4px">Разбор ответов</h3>
         <div class="review" id="reviewList"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= УЧИТЕЛЮ: ТАБЛИЦА РЕЗУЛЬТАТОВ ================= -->
+  <section id="teacher" class="hidden">
+    <h2><span class="num">✓</span>Учителю: таблица результатов</h2>
+    <p class="sub">Сюда сразу после прохождения попадают фамилия ученика и его баллы из 10.
+      Если подключена Google-таблица (см. инструкцию ниже), нажмите «Обновить из Google-таблицы» —
+      будут показаны результаты всех учеников. Без подключения видны только результаты,
+      пройденные на этом устройстве.</p>
+    <div class="card">
+      <div class="quiz-actions" style="margin-top:0">
+        <button type="button" class="btn btn-primary btn-small" id="teacherRefreshBtn">↻ Обновить из Google-таблицы</button>
+        <button type="button" class="btn btn-ghost btn-small" id="teacherCsvBtn">⬇ Скачать таблицу (CSV)</button>
+        <button type="button" class="btn btn-ghost btn-small" id="teacherClearBtn">🗑 Очистить таблицу этого устройства</button>
+      </div>
+      <p class="note" id="teacherStatus" style="margin:12px 0 4px" aria-live="polite"></p>
+      <p class="note" id="teacherSummary" style="font-weight:700;color:var(--ink)"></p>
+      <div class="tblwrap" style="margin-top:10px">
+        <table class="teacher-table">
+          <thead>
+            <tr>
+              <th style="width:44px">№</th>
+              <th>Фамилия, имя</th>
+              <th style="width:120px;text-align:center">Баллов из 10</th>
+              <th>Процент</th>
+              <th>Дата и время</th>
+              <th>Класс</th>
+              <th>Подсказки</th>
+              <th>Верно по номерам</th>
+            </tr>
+          </thead>
+          <tbody id="teacherRows">
+            <tr><td colspan="8" class="teacher-empty">Пока пусто: пройдите тест выше (указав фамилию) — результат появится здесь и в Google-таблице.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:14px">Google-таблица учителя уже создана в Drive: «Результаты ФО — 8 класс §26 (соединение проводников)».
+        Чтобы сайт сам писал в неё строки, учитель один раз выполняет шаги из файла
+        <b>SETUP_GOOGLE_SHEETS.md</b> (Apps Script → вставить адрес `/exec` в `results-config.js`).
+        Прямая ссылка на эту таблицу — в инструкции и в сообщении о подключении.</p>
     </div>
   </section>
 
@@ -506,11 +603,15 @@
     </div>
     <p style="margin-top:14px">Задания формативного оценивания взяты из полной базы темы p26 оригинального сайта
       (файлы <code>8/tasks.js</code> и <code>8/content.js</code>) и при каждом запуске выбираются случайно: вариант состоит из 10 заданий из 26.
-      Подробнее о сборке — в README.md этого репозитория.</p>
+      Подробнее о сборке — в README.md этого репозитория.
+      Вход для класса — по QR-коду в разделе выше; результаты с фамилией ученика и баллами из 10
+      сразу попадают учителю в Google-таблицу (подключение — SETUP_GOOGLE_SHEETS.md).</p>
   </div>
 </footer>
 
 <script src="questions.js"></script>
+<script src="results-config.js"></script>
+<script src="vendor/qrcode-generator.js"></script>
 <script>
 (function(){
   "use strict";
@@ -645,7 +746,8 @@
   }
 
   /* ================= СОСТОЯНИЕ ТЕСТА ================= */
-  var quiz = { items: [], idx: 0, score: 0, records: [], current: null, answered: false, hintUsed: false };
+  var quiz = { items: [], idx: 0, score: 0, records: [], current: null, answered: false, hintUsed: false,
+               student: { name: "", klass: "" }, attemptId: 0, submittedFor: 0 };
 
   function showView(which){
     el("quizStart").classList.toggle("hidden", which!=="start");
@@ -659,6 +761,7 @@
     }
     quiz.items = rawItems.map(prepare);
     quiz.idx = 0; quiz.score = 0; quiz.records = [];
+    quiz.attemptId += 1; quiz.submittedFor = 0;
     showView("run");
     renderQuestion();
     var quizSec = el("quiz");
@@ -670,6 +773,9 @@
     el("qCount").textContent = "Вопрос " + (quiz.idx+1) + " из " + quiz.items.length;
     el("qScore").textContent = "Верно: " + quiz.score;
     el("qBar").style.width = (quiz.idx / quiz.items.length * 100) + "%";
+    el("quizStudentLine").innerHTML = quiz.student && quiz.student.name
+      ? '<span class="chip">👤 ' + escapeHtml(quiz.student.name) + '</span>' + (quiz.student.klass ? '<span class="chip">' + escapeHtml(quiz.student.klass) + '</span>' : '')
+      : '';
     var diff = item.difficulty === 1 ? "базовый уровень" : "повышенный уровень";
     el("qMeta").innerHTML = '<span class="chip">' + (TYPE_LABELS[item.type] || item.type) + '</span>' +
       '<span class="chip">' + diff + '</span>' + (item.formula ? '<span class="chip">Формула-подсказка после ответа: <b>' + escapeHtml(item.formula) + '</b></span>' : '');
@@ -848,9 +954,344 @@
       div.innerHTML = h;
       list.appendChild(div);
     });
+    submitResult();
   }
 
-  el("startQuizBtn").addEventListener("click", function(){ startWith(sampleQuiz(QUIZ_SIZE)); });
+  /* ================= QR-КОД, ИМЯ УЧЕНИКА, ОТПРАВКА УЧИТЕЛЮ, ТАБЛИЦА ================= */
+  var RESULTS_CFG = window.RESULTS_CONFIG || {};
+  var CANONICAL_URL = "https://projectaaj2025-sys.github.io/8-grade/";
+  var LS_NAME_KEY = "p26_student_name", LS_CLASS_KEY = "p26_student_class", LS_RESULTS_KEY = "p26_results_local_v1";
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function lsRemove(k){ try { localStorage.removeItem(k); } catch(e){} }
+
+  /* ---------- QR-код ---------- */
+  function defaultQrUrl(){
+    try {
+      var p = new URLSearchParams(window.location.search);
+      if(p.get("goto")) return p.get("goto");
+    } catch(e){}
+    var h = window.location.hostname || "";
+    if(window.location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" || h === "::1"){
+      return CANONICAL_URL;
+    }
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.delete("teacher"); u.hash = "";
+      return u.toString();
+    } catch(e){ return CANONICAL_URL; }
+  }
+  function drawQr(){
+    var urlInput = el("qrUrl"), canvas = el("qrCanvas"), err = el("qrError");
+    if(!urlInput || !canvas) return;
+    var url = (urlInput.value || "").trim() || defaultQrUrl();
+    urlInput.value = url;
+    if(typeof window.qrcode !== "function"){
+      if(err) err.textContent = "⚠ Генератор QR недоступен (vendor/qrcode-generator.js). Используйте ссылку выше.";
+      return;
+    }
+    try {
+      var qr = null, lastErr = null;
+      var typesToTry = [0, 10, 12, 15, 20, 25, 30];
+      for(var ti=0; ti<typesToTry.length && !qr; ti++){
+        try {
+          var cand = window.qrcode(typesToTry[ti], "M");
+          cand.addData(url); cand.make();
+          qr = cand;
+        } catch(e2){ lastErr = e2; }
+      }
+      if(!qr) throw lastErr || new Error("unknown");
+      var count = qr.getModuleCount(), quiet = 4, total = count + quiet*2;
+      var size = canvas.width || 360;
+      var cell = Math.max(1, Math.floor(size / total));
+      var offset = Math.floor((size - cell*total) / 2);
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0,0,size,size);
+      ctx.fillStyle = "#0f172a";
+      for(var r=0; r<count; r++){
+        for(var c=0; c<count; c++){
+          if(qr.isDark(r,c)) ctx.fillRect(offset + (c+quiet)*cell, offset + (r+quiet)*cell, cell, cell);
+        }
+      }
+      if(err) err.textContent = "";
+    } catch(e){
+      if(err) err.textContent = "⚠ Не удалось построить QR для этого адреса. Проверьте ссылку выше.";
+    }
+  }
+
+  /* ---------- имя ученика ---------- */
+  function cleanSpaces(s){ return String(s||"").replace(/\s+/g," ").trim(); }
+  function beginQuizFromInputs(){
+    var name = cleanSpaces(el("studentName").value);
+    var klass = cleanSpaces(el("studentClass").value);
+    if(name.length < 2){
+      el("nameError").textContent = "⚠ Укажите фамилию и имя ученика — результат нужен учителю в таблице.";
+      var box = el("quizStart");
+      box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+      el("studentName").focus();
+      return;
+    }
+    el("nameError").textContent = "";
+    quiz.student = { name: name, klass: klass };
+    lsSet(LS_NAME_KEY, name); lsSet(LS_CLASS_KEY, klass);
+    startWith(sampleQuiz(QUIZ_SIZE));
+  }
+  (function prefillStudent(){
+    var params = null;
+    try { params = new URLSearchParams(window.location.search); } catch(e){}
+    var fromUrlName = params && params.get("name") ? params.get("name") : "";
+    var fromUrlClass = params && params.get("class") ? params.get("class") : "";
+    el("studentName").value = fromUrlName || lsGet(LS_NAME_KEY) || "";
+    el("studentClass").value = fromUrlClass || lsGet(LS_CLASS_KEY) || "";
+  })();
+
+  /* ---------- локальное сохранение + таблица учителя ---------- */
+  function localResults(){
+    try { var a = JSON.parse(lsGet(LS_RESULTS_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+    catch(e){ return []; }
+  }
+  function saveLocalResult(row){
+    var a = localResults(); a.push(row); lsSet(LS_RESULTS_KEY, JSON.stringify(a)); return a;
+  }
+  function markLocalSent(attemptKey){
+    var a = localResults();
+    a.forEach(function(r){ if(r.attemptKey === attemptKey) r.sent = true; });
+    lsSet(LS_RESULTS_KEY, JSON.stringify(a));
+  }
+  function normalizeTeacherRow(r){
+    var score = Number(r.score) || 0;
+    var total = Number(r.total) || 10;
+    return {
+      name: String(r.name || ""), klass: String(r.klass || ""), score: score, total: total,
+      percent: (r.percent !== undefined && r.percent !== null && r.percent !== "") ? Number(r.percent) : Math.round(score/Math.max(1,total)*100),
+      date: String(r.date || r.submittedAt || ""), hints: Number(r.hints) || 0,
+      pattern: String(r.pattern || ""), variant: String(r.variant || "")
+    };
+  }
+  var teacherRowsData = [];
+  function renderTeacherRows(rows, source){
+    teacherRowsData = (rows || []).map(normalizeTeacherRow).filter(function(r){ return r.name; });
+    var tbody = el("teacherRows");
+    if(tbody){
+      tbody.innerHTML = "";
+      if(!teacherRowsData.length){
+        var tr0 = document.createElement("tr");
+        var td0 = document.createElement("td");
+        td0.colSpan = 8; td0.className = "teacher-empty";
+        td0.textContent = "Пока пусто: пройдите тест выше (указав фамилию) — результат появится здесь и в Google-таблице.";
+        tr0.appendChild(td0); tbody.appendChild(tr0);
+      } else {
+        teacherRowsData.forEach(function(r, i){
+          var tr = document.createElement("tr");
+          function cell(text, cls){
+            var td = document.createElement("td");
+            if(cls) td.className = cls;
+            td.textContent = text;
+            return td;
+          }
+          tr.appendChild(cell(String(i+1)));
+          tr.appendChild(cell(r.name));
+          tr.appendChild(cell(r.score + " / " + r.total, "score-cell"));
+          tr.appendChild(cell(r.percent + "%"));
+          var d = r.date ? new Date(r.date) : null;
+          tr.appendChild(cell(d && !isNaN(d.getTime()) ? d.toLocaleString("ru-RU") : r.date));
+          tr.appendChild(cell(r.klass));
+          tr.appendChild(cell(String(r.hints)));
+          tr.appendChild(cell(r.pattern));
+          tbody.appendChild(tr);
+        });
+      }
+    }
+    var sumEl = el("teacherSummary");
+    if(sumEl){
+      if(teacherRowsData.length){
+        var avg = teacherRowsData.reduce(function(s,r){ return s + r.score; }, 0) / teacherRowsData.length;
+        sumEl.textContent = "Записей: " + teacherRowsData.length + " · средний балл: " + fmt(Math.round(avg*10)/10) + " из 10";
+      } else {
+        sumEl.textContent = "Записей: 0";
+      }
+    }
+    if(source === "sheet"){
+      el("teacherStatus").textContent = "✓ Обновлено из Google-таблицы учителя (" + new Date().toLocaleTimeString("ru-RU") + ").";
+    } else if(source === "local"){
+      el("teacherStatus").textContent = "Показаны результаты, сохранённые на этом устройстве. Для результатов всех учеников нажмите «Обновить из Google-таблицы» (нужен подключённый endpoint).";
+    }
+  }
+  function renderLocalTeacher(){ renderTeacherRows(localResults(), "local"); }
+  function showTeacherSection(scrollIt){
+    var sec = el("teacher");
+    if(sec) sec.classList.remove("hidden");
+    renderLocalTeacher();
+    if(scrollIt && sec && sec.scrollIntoView) sec.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function refreshTeacherFromSheet(){
+    var endpoint = cleanSpaces(RESULTS_CFG.endpointUrl || "");
+    if(!endpoint || typeof fetch === "undefined" && !window.document){
+      renderLocalTeacher();
+      el("teacherStatus").textContent = "⚠ Google-таблица ещё не подключена: в results-config.js пустой endpointUrl. Выполните шаги в SETUP_GOOGLE_SHEETS.md — ниже показаны только результаты этого устройства.";
+      return;
+    }
+    el("teacherStatus").textContent = "⏳ Загружаю таблицу из Google…";
+    var cbName = "__pqResultsCb" + Date.now();
+    var timeout = setTimeout(function(){
+      cleanup();
+      el("teacherStatus").textContent = "⚠ Не удалось загрузить Google-таблицу (тайм-аут). Проверьте адрес endpointUrl и развертывание скрипта.";
+      renderLocalTeacher();
+    }, 15000);
+    var script = document.createElement("script");
+    function cleanup(){
+      clearTimeout(timeout);
+      try { script.remove(); } catch(e){ if(script.parentNode) script.parentNode.removeChild(script); }
+      try { delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+    }
+    window[cbName] = function(data){
+      cleanup();
+      if(data && data.ok && Array.isArray(data.rows)){
+        renderTeacherRows(data.rows, "sheet");
+      } else {
+        el("teacherStatus").textContent = "⚠ Google-таблица вернула ошибку: " + ((data && data.error) || "нет данных");
+        renderLocalTeacher();
+      }
+    };
+    script.onerror = function(){
+      cleanup();
+      el("teacherStatus").textContent = "⚠ Не удалось загрузить Google-таблицу. Проверьте endpointUrl в results-config.js и развертывание Apps Script.";
+      renderLocalTeacher();
+    };
+    var joiner = endpoint.indexOf("?") === -1 ? "?" : "&";
+    script.src = endpoint + joiner + "action=results&token=" + encodeURIComponent(RESULTS_CFG.teacherToken || "") + "&callback=" + cbName;
+    document.head.appendChild(script);
+  }
+  function downloadTeacherCsv(){
+    if(!teacherRowsData.length){ renderLocalTeacher(); }
+    if(!teacherRowsData.length){
+      el("teacherStatus").textContent = "Нет результатов для скачивания.";
+      return;
+    }
+    function q(v){ return '"' + String(v === undefined || v === null ? "" : v).replace(/"/g,'""') + '"'; }
+    var lines = [[
+      "Фамилия, имя","Баллов из 10","Дата и время","Класс","Процент",
+      "Подсказка (кол-во вопросов)","Верно по номерам (1 — верно)","Вариант (id вопросов)"
+    ].map(q).join(",")];
+    teacherRowsData.forEach(function(r){
+      var d = r.date ? new Date(r.date) : null;
+      var dateStr = d && !isNaN(d.getTime()) ? d.toLocaleString("ru-RU") : r.date;
+      lines.push([r.name, r.score + " / " + r.total, dateStr, r.klass, r.percent + "%", r.hints, r.pattern, r.variant].map(q).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rezultaty-8klass-p26-soedinenie-provodnikov.csv";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try { URL.revokeObjectURL(a.href); } catch(e){} a.remove(); }, 500);
+  }
+
+  /* ---------- отправка результата учителю ---------- */
+  function setDelivery(kind, html){
+    var d = el("deliveryStatus");
+    if(!d) return;
+    d.className = "delivery show " + kind;
+    d.innerHTML = html;
+  }
+  function submitResult(){
+    if(!quiz.student || !quiz.student.name) return;
+    if(quiz.submittedFor === quiz.attemptId) return;
+    quiz.submittedFor = quiz.attemptId;
+    var n = quiz.items.length || 10;
+    var hintsUsed = quiz.records.filter(function(r){ return r.hintUsed; }).length;
+    var row = {
+      name: quiz.student.name,
+      klass: quiz.student.klass || "",
+      score: quiz.score,
+      total: n,
+      percent: Math.round(quiz.score / n * 100),
+      hints: hintsUsed,
+      pattern: quiz.records.map(function(r){ return r.ok ? "1" : "0"; }).join(""),
+      variant: quiz.items.map(function(it){ return it.id; }).join(","),
+      date: new Date().toISOString(),
+      attemptKey: String(quiz.attemptId) + "-" + Date.now(),
+      sent: false
+    };
+    saveLocalResult(row);
+    renderLocalTeacher();
+
+    var endpoint = cleanSpaces(RESULTS_CFG.endpointUrl || "");
+    if(!endpoint){
+      setDelivery("warn", "⚠ Результат <b>" + escapeHtml(row.name) + " — " + row.score + " из " + n + "</b> сохранён на этом устройстве. " +
+        "Google-таблица учителя ещё не подключена (пустой endpointUrl в results-config.js) — покажите этот экран учителю или подключите таблицу по инструкции SETUP_GOOGLE_SHEETS.md.");
+      return;
+    }
+    if(typeof fetch !== "function"){
+      setDelivery("bad", "✗ Браузер не поддерживает отправку результата. Покажите экран учителю: <b>" + escapeHtml(row.name) + " — " + row.score + " из " + n + "</b>.");
+      return;
+    }
+    setDelivery("warn", "⏳ Отправляю результат учителю в таблицу…");
+    var payload = {
+      token: RESULTS_CFG.teacherToken || "",
+      name: row.name, klass: row.klass, score: row.score, total: n, percent: row.percent,
+      hints: row.hints, pattern: row.pattern, variant: row.variant,
+      submittedAt: row.date, attemptKey: row.attemptKey, source: "8-grade-lesson-p26"
+    };
+    fetch(endpoint, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function(){
+      markLocalSent(row.attemptKey);
+      setDelivery("ok", "✓ Результат отправлен учителю в таблицу: <b>" + escapeHtml(row.name) + " — " + row.score + " из " + n + "</b>.");
+    }).catch(function(){
+      setDelivery("bad", "✗ Не удалось отправить результат учителю в таблицу. Проверьте интернет и покажите этот экран учителю: <b>" +
+        escapeHtml(row.name) + " — " + row.score + " из " + n + "</b>.");
+    });
+  }
+
+  /* ---------- инициализация QR и учителя ---------- */
+  el("qrUrl").value = defaultQrUrl();
+  drawQr();
+  el("qrRefreshBtn").addEventListener("click", drawQr);
+  el("qrUrl").addEventListener("change", drawQr);
+  el("qrDownloadBtn").addEventListener("click", function(){
+    var canvas = el("qrCanvas");
+    if(!canvas) return;
+    drawQr();
+    try {
+      var a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "qr-urok-8klass-p26.png";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ a.remove(); }, 400);
+    } catch(e){
+      el("qrError").textContent = "⚠ Не удалось скачать QR в этом браузере.";
+    }
+  });
+  ["teacherNavLink","teacherHeroLink"].forEach(function(id){
+    var link = el(id);
+    if(link) link.addEventListener("click", function(e){ e.preventDefault(); showTeacherSection(true); try { history.replaceState(null,"","#teacher"); } catch(err){} });
+  });
+  el("teacherRefreshBtn").addEventListener("click", refreshTeacherFromSheet);
+  el("teacherCsvBtn").addEventListener("click", downloadTeacherCsv);
+  el("teacherClearBtn").addEventListener("click", function(){
+    if(window.confirm("Очистить результаты, сохранённые на ЭТОМ устройстве? В Google-таблице они останутся.")){
+      lsRemove(LS_RESULTS_KEY);
+      renderLocalTeacher();
+      el("teacherStatus").textContent = "Локальная таблица этого устройства очищена.";
+    }
+  });
+  el("editStudentBtn").addEventListener("click", function(){
+    showView("start");
+    el("studentName").focus();
+    var sec = el("quiz");
+    if(sec && sec.scrollIntoView) sec.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  renderLocalTeacher();
+  (function openTeacherIfRequested(){
+    var want = false;
+    try { want = new URLSearchParams(window.location.search).get("teacher") === "1"; } catch(e){}
+    if(want || window.location.hash === "#teacher") showTeacherSection(false);
+  })();
+
+  el("startQuizBtn").addEventListener("click", beginQuizFromInputs);
   el("newVariantBtn").addEventListener("click", function(){ startWith(sampleQuiz(QUIZ_SIZE)); });
   el("retrySameBtn").addEventListener("click", function(){
     var rawById = {}; POOL.forEach(function(q){ rawById[q.id] = q; });
