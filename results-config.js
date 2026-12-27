@@ -10,6 +10,6 @@
    teacherToken: должен совпадать с TEACHER_TOKEN в google-apps-script/Code.gs.
    ===================================================================== */
 window.RESULTS_CONFIG = {
-  endpointUrl: "",
+  endpointUrl: "https://script.google.com/macros/s/AKfycbxxhHSrOdTxjnUyJFMx0yyVMWT3Vnh3MJN1_EuSYuHKIdgsBTnZVy_yvbR_CmIFMdll2Q/exec",
   teacherToken: "fo-8klass-2026"
 };

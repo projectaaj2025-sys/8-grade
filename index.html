@@ -606,8 +606,8 @@
           <span class="chip">🗄 База темы: <b><span class="poolCountInline">26</span> заданий</b></span>
           <span class="chip">🎲 Выборка случайная, без повторов внутри варианта</span>
         </div>
-        <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказок — не более <b>3 на весь вариант</b> (балл не снижают, но расходуются),
-          после ответа сразу показывается объяснение. В конце — разбор всех ошибок и ссылка на оригинальный сайт для тренировки.</p>
+        <p>Правила как на формативном оценивании: <b>одна попытка</b> на вопрос, подсказка — всего <b>1 на весь вариант</b> (балл не снижает),
+          формула к заданию открывается только по кнопке «Подсказка», после ответа сразу показывается объяснение. В конце — разбор всех ошибок и ссылка на оригинальный сайт для тренировки.</p>
         <label class="field-label" for="studentName" style="margin-top:18px">Фамилия и имя ученика <span class="req">*</span></label>
         <input type="text" id="studentName" class="txt-in" placeholder="Например: Иванов Иван" autocomplete="name" maxlength="80">
         <label class="field-label" for="studentClass">Класс <span class="note">(необязательно)</span></label>
@@ -891,7 +891,7 @@
   }
 
   /* ================= СОСТОЯНИЕ ТЕСТА ================= */
-  var HINT_LIMIT = 3; /* подсказок — не более стольких на весь вариант (решение учителя) */
+  var HINT_LIMIT = 1; /* подсказка — всего одна на весь вариант (решение учителя) */
   var quiz = { items: [], idx: 0, score: 0, records: [], current: null, answered: false, hintUsed: false, hintsTotal: 0,
                student: { name: "", klass: "" }, attemptId: 0, submittedFor: 0 };
 
@@ -924,7 +924,7 @@
       : '';
     var diff = item.difficulty === 1 ? "базовый уровень" : "повышенный уровень";
     el("qMeta").innerHTML = '<span class="chip">' + (TYPE_LABELS[item.type] || item.type) + '</span>' +
-      '<span class="chip">' + diff + '</span>' + (item.formula ? '<span class="chip">Формула-подсказка после ответа: <b>' + escapeHtml(item.formula) + '</b></span>' : '');
+      '<span class="chip">' + diff + '</span>';
     el("qText").textContent = item.question;
     var box = el("qAnswers"); box.innerHTML = "";
     el("qHintBox").classList.add("hidden");
@@ -1567,12 +1567,14 @@
     if(quiz.answered) return;
     if(!quiz.hintUsed){
       if((quiz.hintsTotal || 0) >= HINT_LIMIT){
-        el("qHint").textContent = "Подсказки закончились: на весь вариант доступно всего " + HINT_LIMIT + " подсказки. Дальше — сами! 💪";
+        el("qHint").textContent = "Подсказка закончилась: на весь вариант была всего " + HINT_LIMIT + (HINT_LIMIT === 1 ? " подсказка" : " подсказки") + ". Дальше — сами! 💪";
         el("qHintBox").classList.remove("hidden");
         var card = el("quizRun"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
         return;
       }
       quiz.hintUsed = true; quiz.hintsTotal = (quiz.hintsTotal || 0) + 1;
+      var it = quiz.current;
+      el("qHint").textContent = ((it && it.hint) ? it.hint : "") + (it && it.formula ? "\nФормула: " + it.formula : "");
       updateHintBtn();
     }
     el("qHintBox").classList.remove("hidden");
